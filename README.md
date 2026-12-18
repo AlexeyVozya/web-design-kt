@@ -26,6 +26,7 @@ CSS-3D-буквы из 18–22 слоёв без WebGL, drag-вращение (P
 
 - [portfolio.html](portfolio.html) — исходник портфолио по 9 этапам (16 страниц A4)
 - [web-design-kt.pdf](web-design-kt.pdf) — PDF-портфолио, 16 страниц 297 × 210 мм
+- [Web-design_исходники_и_ссылки.zip](Web-design_исходники_и_ссылки.zip) — архив исходников и ссылок: 89 файлов, 20,4 МБ (оба проекта, `portfolio.html`, 46 JPEG-ассетов, 26 PNG-скриншотов, PDF и `README.txt`)
 
 ## Проверка
 
