@@ -1,0 +1,232 @@
+{
+ "p1-index-hero": {
+  "w": 1280,
+  "h": 723,
+  "file": "p1-index-hero.jpg"
+ },
+ "p1-index-services": {
+  "w": 1280,
+  "h": 772,
+  "file": "p1-index-services.jpg"
+ },
+ "p1-index-works": {
+  "w": 1280,
+  "h": 1155,
+  "file": "p1-index-works.jpg"
+ },
+ "p1-index-pricing": {
+  "w": 1280,
+  "h": 867,
+  "file": "p1-index-pricing.jpg"
+ },
+ "p1-index-brief": {
+  "w": 1280,
+  "h": 634,
+  "file": "p1-index-brief.jpg"
+ },
+ "p1-works-hero": {
+  "w": 1280,
+  "h": 656,
+  "file": "p1-works-hero.jpg"
+ },
+ "p1-works-grid": {
+  "w": 1280,
+  "h": 1155,
+  "file": "p1-works-grid.jpg"
+ },
+ "p1-works-formats": {
+  "w": 1280,
+  "h": 672,
+  "file": "p1-works-formats.jpg"
+ },
+ "p1-works-cta": {
+  "w": 1280,
+  "h": 407,
+  "file": "p1-works-cta.jpg"
+ },
+ "p1-prices-hero": {
+  "w": 1280,
+  "h": 656,
+  "file": "p1-prices-hero.jpg"
+ },
+ "p1-prices-pricing": {
+  "w": 1280,
+  "h": 827,
+  "file": "p1-prices-pricing.jpg"
+ },
+ "p1-prices-calc": {
+  "w": 1280,
+  "h": 762,
+  "file": "p1-prices-calc.jpg"
+ },
+ "p1-prices-faq": {
+  "w": 1280,
+  "h": 832,
+  "file": "p1-prices-faq.jpg"
+ },
+ "p1-prices-brief": {
+  "w": 1280,
+  "h": 795,
+  "file": "p1-prices-brief.jpg"
+ },
+ "p1-prices-calc-net": {
+  "w": 1280,
+  "h": 790,
+  "file": "p1-prices-calc-net.jpg"
+ },
+ "p1-works-filter": {
+  "w": 1280,
+  "h": 874,
+  "file": "p1-works-filter.jpg"
+ },
+ "p1-m-index-hero": {
+  "w": 320,
+  "h": 1201,
+  "file": "p1-m-index-hero.jpg"
+ },
+ "p1-m-prices-calc": {
+  "w": 320,
+  "h": 1453,
+  "file": "p1-m-prices-calc.jpg"
+ },
+ "p1-m-works-view": {
+  "w": 320,
+  "h": 213,
+  "file": "p1-m-works-view.jpg"
+ },
+ "p1-t-index-top": {
+  "w": 768,
+  "h": 760,
+  "file": "p1-t-index-top.jpg"
+ },
+ "p1-t-prices-calc": {
+  "w": 768,
+  "h": 1283,
+  "file": "p1-t-prices-calc.jpg"
+ },
+ "p2-index-hero": {
+  "w": 1280,
+  "h": 646,
+  "file": "p2-index-hero.jpg"
+ },
+ "p2-index-about": {
+  "w": 1280,
+  "h": 888,
+  "file": "p2-index-about.jpg"
+ },
+ "p2-index-fonts": {
+  "w": 1280,
+  "h": 770,
+  "file": "p2-index-fonts.jpg"
+ },
+ "p2-index-type3d": {
+  "w": 1280,
+  "h": 881,
+  "file": "p2-index-type3d.jpg"
+ },
+ "p2-index-how": {
+  "w": 1280,
+  "h": 737,
+  "file": "p2-index-how.jpg"
+ },
+ "p2-index-footer": {
+  "w": 1280,
+  "h": 304,
+  "file": "p2-index-footer.jpg"
+ },
+ "p2-tex-metal": {
+  "w": 760,
+  "h": 637,
+  "file": "p2-tex-metal.jpg"
+ },
+ "p2-tex-neon": {
+  "w": 760,
+  "h": 637,
+  "file": "p2-tex-neon.jpg"
+ },
+ "p2-tex-glass": {
+  "w": 760,
+  "h": 637,
+  "file": "p2-tex-glass.jpg"
+ },
+ "p2-index-light": {
+  "w": 1280,
+  "h": 646,
+  "file": "p2-index-light.jpg"
+ },
+ "p2-type3d-hero": {
+  "w": 1280,
+  "h": 246,
+  "file": "p2-type3d-hero.jpg"
+ },
+ "p2-type3d-main": {
+  "w": 1280,
+  "h": 664,
+  "file": "p2-type3d-main.jpg"
+ },
+ "p2-type3d-alpha": {
+  "w": 1280,
+  "h": 895,
+  "file": "p2-type3d-alpha.jpg"
+ },
+ "p2-type3d-gallery": {
+  "w": 1280,
+  "h": 811,
+  "file": "p2-type3d-gallery.jpg"
+ },
+ "p2-about-hero": {
+  "w": 1280,
+  "h": 519,
+  "file": "p2-about-hero.jpg"
+ },
+ "p2-about-manifesto": {
+  "w": 1280,
+  "h": 475,
+  "file": "p2-about-manifesto.jpg"
+ },
+ "p2-fonts-tester": {
+  "w": 1280,
+  "h": 280,
+  "file": "p2-fonts-tester.jpg"
+ },
+ "p2-fonts-grid": {
+  "w": 1280,
+  "h": 1022,
+  "file": "p2-fonts-grid.jpg"
+ },
+ "p2-contacts-grid": {
+  "w": 1280,
+  "h": 492,
+  "file": "p2-contacts-grid.jpg"
+ },
+ "p2-m-index-hero": {
+  "w": 320,
+  "h": 904,
+  "file": "p2-m-index-hero.jpg"
+ },
+ "p2-m-viewer": {
+  "w": 286,
+  "h": 444,
+  "file": "p2-m-viewer.jpg"
+ },
+ "p2-m-alphabet": {
+  "w": 320,
+  "h": 1396,
+  "file": "p2-m-alphabet.jpg"
+ },
+ "p2-t-index-top": {
+  "w": 768,
+  "h": 820,
+  "file": "p2-t-index-top.jpg"
+ },
+ "p2-t-viewer": {
+  "w": 696,
+  "h": 495,
+  "file": "p2-t-viewer.jpg"
+ },
+ "p2-t-alphabet": {
+  "w": 768,
+  "h": 1266,
+  "file": "p2-t-alphabet.jpg"
+ }
+}

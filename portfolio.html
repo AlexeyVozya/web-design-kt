@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Web-design — итоговая КТ — Борц Алексей</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#120F0C; --bg2:#191410; --card:#1D1713; --card2:#261E18;
+  --cream:#F4E9D9; --text:#E6DBCE; --muted:#AB9D8D; --dim:#86796C;
+  --line:rgba(244,233,217,.14); --line2:rgba(244,233,217,.30);
+  --orange:#FF5B22; --orange-ink:#1B0B05; --butter:#F4C95D; --cyan:#5FF3FF;
+  --acc:#FF5B22; --acc-ink:#1B0B05; --acc-soft:rgba(255,91,34,.11);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0A0908;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Onest','Segoe UI',Arial,sans-serif;color:var(--cream)}
+@page{size:A4 landscape;margin:0}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:13mm 12mm 10mm;background:var(--bg);color:var(--cream);display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+@media screen{.page{margin:16px auto;box-shadow:0 10px 34px rgba(0,0,0,.55)}}
+@media print{html,body{background:none}.page{margin:0;box-shadow:none}}
+.page.p2{--bg:#080A0E;--bg2:#0D1016;--card:#11151D;--card2:#171C26;--line:rgba(226,240,248,.13);--line2:rgba(226,240,248,.28);--muted:#8B9AA8;--dim:#6F7D8B;--text:#DDE7EE;--acc:#5FF3FF;--acc-ink:#03181D;--acc-soft:rgba(95,243,255,.10);background:var(--bg)}
+.ph{position:absolute;top:5mm;left:12mm;right:12mm;display:flex;justify-content:space-between;align-items:center;font:500 6.4px/1 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);z-index:5}
+.ph b{color:var(--acc);font-weight:600}
+.pf{position:absolute;bottom:3.6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font:500 6.2px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);z-index:5}
+.pf b{color:var(--muted);font-weight:500}
+.mono{font-family:'JetBrains Mono',monospace}
+.acc{color:var(--acc)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin:1.5mm 0 4mm;flex:0 0 auto}
+.hd>div:first-child{max-width:168mm}
+.kick{font:600 7.2px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:2mm;display:flex;align-items:center;gap:2mm}
+.kick::before{content:"";width:5mm;height:.55mm;background:currentColor;display:block;flex:none}
+h2.t{font:700 22.5px/1.03 'Unbounded',sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+h2.t em{font-style:normal;color:var(--acc)}
+h2.t .out{color:transparent;-webkit-text-stroke:.35mm var(--cream)}
+.lead{font-size:9.6px;line-height:1.5;color:var(--muted);max-width:96mm}
+.lead b{color:var(--text);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3.2mm;padding:3mm 3.4mm;position:relative}
+.card.acc{background:linear-gradient(135deg,var(--acc-soft),transparent 70%),var(--card);border-color:var(--line2)}
+.card.dark{background:#0D0A08;border-color:var(--line)}
+.p2 .card.dark{background:#05070A}
+.grid{display:grid;gap:3.6mm}
+.row{display:flex;gap:3.6mm}
+.col{display:flex;flex-direction:column;gap:3.2mm;min-height:0}
+.grow{flex:1;min-height:0}
+.browser{border-radius:2.6mm;overflow:hidden;border:1px solid var(--line2);background:#0C0A08;box-shadow:0 3mm 8mm rgba(0,0,0,.35)}
+.bbar{height:5mm;background:#221B15;display:flex;align-items:center;gap:1.1mm;padding:0 2.2mm}
+.bbar i{width:1.5mm;height:1.5mm;border-radius:50%;background:#6B5B50;display:block;flex:none}
+.bbar i:nth-child(1){background:#FF6A55}.bbar i:nth-child(2){background:#F4C95D}.bbar i:nth-child(3){background:#63C98A}
+.bbar .url{margin-left:1.6mm;flex:1;background:#181310;border-radius:99px;height:2.9mm;line-height:2.9mm;padding:0 1.8mm;font:500 5.6px/2.9mm 'JetBrains Mono',monospace;color:#A6968A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2 .bbar{background:#141A24}.p2 .bbar .url{background:#0B0F16;color:#8FA1B3}
+.shot{overflow:hidden;background:#0C0A08;position:relative}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.cap{font-size:7.4px;line-height:1.38;color:var(--muted);margin-top:1.3mm}
+.cap b{color:var(--cream);font-weight:600}
+.phone{border-radius:5mm;border:1.2mm solid #2C231C;background:#2C231C;overflow:hidden;box-shadow:0 4mm 9mm rgba(0,0,0,.45);flex:none}
+.p2 .phone{border-color:#1C2531;background:#1C2531}
+.phone .pshot{overflow:hidden;border-radius:3.8mm;background:#000}
+.phone img{display:block;width:100%;object-fit:cover;object-position:top center}
+.laptop{border-radius:2.4mm 2.4mm 0 0;border:1.4mm solid #2C231C;border-bottom:0;overflow:hidden;background:#000;box-shadow:0 4mm 9mm rgba(0,0,0,.4)}
+.laptop img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.laptop-base{height:2mm;background:linear-gradient(90deg,#2A211B,#5A4638 50%,#2A211B);border-radius:0 0 2.4mm 2.4mm;margin:0 -3mm}
+.pill{display:inline-block;font:500 6.6px/1 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:1.1mm 2.1mm;border-radius:99px;border:1px solid var(--line2);color:var(--text);white-space:nowrap}
+.pill.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.pill.sm{font-size:6px;padding:.8mm 1.6mm}
+.tags{display:flex;flex-wrap:wrap;gap:1.4mm}
+.ul{list-style:none}
+.ul li{position:relative;padding-left:3.4mm;font-size:8.8px;line-height:1.45;color:#D6CABC;margin:1mm 0}
+.ul li::before{content:"";position:absolute;left:0;top:1.55mm;width:1.35mm;height:1.35mm;border-radius:50%;background:var(--acc)}
+.ul li b{color:var(--cream);font-weight:600}
+.ul.tight li{font-size:8.2px;margin:.7mm 0;line-height:1.42}
+.note{border-left:.75mm solid var(--acc);padding:.2mm 0 .2mm 2.6mm;font-size:9px;line-height:1.5;color:#D6CABC}
+.note b{color:var(--cream)}
+.num{font:700 21px/1 'Unbounded',sans-serif;letter-spacing:-.045em;color:var(--acc)}
+.kpi-l{font-size:7.6px;color:var(--muted);line-height:1.32;margin-top:1.3mm}
+.tbl{width:100%;border-collapse:collapse;font-size:8.2px;line-height:1.38}
+.tbl th{font:600 6.2px/1.2 'JetBrains Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 1.4mm 1.4mm;border-bottom:1px solid var(--line2)}
+.tbl td{padding:1.45mm 1.4mm;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+.tbl td b{color:var(--cream);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .n{font:700 8.6px/1 'JetBrains Mono',monospace;color:var(--acc)}
+.tbl.tight td{padding:1.05mm 1.4mm}
+.tbl.mid td{padding:1.2mm 1.4mm}
+.sec-h{display:flex;align-items:center;gap:2mm;font:600 6.8px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:2.2mm}
+.sec-h::after{content:"";height:1px;background:var(--line);flex:1}
+.wf{border:1px solid var(--line2);border-radius:2.4mm;background:#181310;overflow:hidden;display:flex;flex-direction:column}
+.p2 .wf{background:#0C0F15}
+.wf-bar{height:5mm;display:flex;align-items:center;justify-content:space-between;gap:1mm;padding:0 1.8mm;border-bottom:1px solid var(--line);background:#221B15;font:500 5.2px/1 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#A39687;flex:none}
+.p2 .wf-bar{background:#141A24}
+.wf-dots{display:flex;gap:.7mm}.wf-dots i{width:1.1mm;height:1.1mm;border-radius:50%;background:#6B5B50;display:block}
+.wf-body{padding:1.6mm;display:flex;flex-direction:column;gap:1.3mm;flex:1;min-height:0}
+.wf-box{border:1px dashed var(--line2);border-radius:1.3mm;padding:1.1mm 1.4mm;font:500 5.2px/1.25 'JetBrains Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:#C9BBAC;background:rgba(244,233,217,.025);display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+.wf-box.solid{border-style:solid;border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.wf-box.fill{border-style:solid;border-color:var(--line);background:repeating-linear-gradient(135deg,rgba(244,233,217,.075) 0 1mm,transparent 1mm 2mm);color:var(--muted)}
+.wf-box.tall{flex:1}
+.wf-row{display:grid;gap:1.2mm;flex:none}
+.wf-row.grow{flex:1}
+.wf.big .wf-box{font-size:6px;padding:1.4mm 1.8mm;line-height:1.3}
+/* cover */
+.cover{background:#0C0907;padding:0;display:block}
+.cover .glow1{position:absolute;width:230mm;height:230mm;border-radius:50%;left:-90mm;top:-70mm;background:radial-gradient(circle,rgba(255,91,34,.34),transparent 62%)}
+.cover .glow2{position:absolute;width:200mm;height:200mm;border-radius:50%;right:-60mm;bottom:-90mm;background:radial-gradient(circle,rgba(95,243,255,.22),transparent 64%)}
+.cover .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(244,233,217,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,233,217,.05) 1px,transparent 1px);background-size:14mm 14mm;mask-image:linear-gradient(120deg,#000,transparent 75%)}
+.cover .inner{position:absolute;inset:0;padding:11mm 12mm 10mm}
+.cover .top{display:flex;justify-content:space-between;font:500 6.6px/1 'JetBrains Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:#B7A797;position:relative;z-index:3}
+.cover .left{position:absolute;left:12mm;top:33mm;width:126mm;z-index:3}
+.cover .left .kick{color:var(--orange)}
+.cover h1{font:800 43px/0.96 'Unbounded',sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:3.2mm 0 4.6mm}
+.cover h1 .o{color:var(--orange);display:block;text-shadow:0 0 12mm rgba(255,91,34,.35)}
+.cover h1 .c{color:var(--cyan);display:block;text-shadow:0 0 12mm rgba(95,243,255,.3)}
+.cover h1 .x{color:#8D7F72;font-weight:500}
+.cover .sub{font-size:10.4px;line-height:1.55;color:#CFC1B1;max-width:112mm}
+.cover .sub b{color:#fff;font-weight:600}
+.cover .tags{margin-top:4.2mm;max-width:120mm}
+.cover .tags .pill{font-size:6.2px;border-color:rgba(244,233,217,.26);color:#EADFD1}
+.cover .meta{position:absolute;left:12mm;bottom:12mm;display:flex;gap:9mm;z-index:3}
+.cover .meta b{display:block;font:700 17px/1 'Unbounded',sans-serif;letter-spacing:-.04em;color:#fff}
+.cover .meta b.o{color:var(--orange)}.cover .meta b.c{color:var(--cyan)}
+.cover .meta span{display:block;font-size:7.2px;color:#A9998A;margin-top:1.6mm;letter-spacing:.02em}
+.cover .art{position:absolute;right:9mm;top:26mm;width:150mm;height:150mm;z-index:2}
+.cover .m1{position:absolute;right:0;top:0;width:132mm}
+.cover .m2{position:absolute;left:0;top:63mm;width:102mm;border-color:rgba(95,243,255,.5);box-shadow:0 6mm 16mm rgba(0,0,0,.55),0 0 0 1px rgba(95,243,255,.2)}
+.cover .badge{position:absolute;z-index:4;font:600 6px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:1.5mm 2.6mm;border-radius:99px;background:#14100D;border:1px solid var(--line2);color:#EDE2D4;box-shadow:0 2mm 6mm rgba(0,0,0,.5)}
+.cover .badge.b1{right:4mm;top:8mm;color:var(--cyan);border-color:rgba(95,243,255,.45)}
+.cover .badge.b2{left:30mm;top:118mm;color:var(--orange);border-color:rgba(255,91,34,.5)}
+.cover .live{position:absolute;right:11mm;bottom:11mm;z-index:3;text-align:right;font:500 7.6px/1.6 'Onest',sans-serif;color:#B9A999}
+.cover .live b{display:block;font:600 6.2px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.2mm}
+/* refs */
+.refcol{display:flex;flex-direction:column;gap:2.2mm}
+.refhead{font:600 7.4px/1.2 'Onest',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);border-bottom:1px solid var(--acc);padding-bottom:1.6mm}
+.refhead span{display:block;font:400 6.8px/1.35 'Onest',sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:.8mm}
+.ref{border:1px solid var(--line);border-radius:2.4mm;padding:2mm 2.4mm;background:var(--card)}
+.ref .rn{font:600 6px/1 'JetBrains Mono',monospace;color:var(--acc)}
+.ref b{display:block;font-size:8.4px;font-weight:600;line-height:1.2;margin:.7mm 0}
+.ref .ru{display:block;font:500 6.2px/1.3 'JetBrains Mono',monospace;color:#D8CCBE;word-break:break-all}
+.ref span{display:block;font-size:7.1px;line-height:1.32;color:var(--muted);margin-top:.7mm}
+/* misc */
+.dots{display:flex;gap:1mm;align-items:center}
+.swatch{border-radius:2mm;height:18mm;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6mm 2mm;border:1px solid var(--line2)}
+.swatch b{font:600 6.8px/1 'JetBrains Mono',monospace;letter-spacing:.04em}
+.swatch span{font-size:6.6px;color:inherit;opacity:.72;margin-top:.8mm}
+.hr{height:1px;background:var(--line);margin:2.6mm 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.6mm}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4mm}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.fl{display:flex;align-items:center;gap:2mm}
+.mt1{margin-top:1.6mm}.mt2{margin-top:2.6mm}.mt3{margin-top:3.6mm}
+.fs7{font-size:7.2px;line-height:1.4;color:var(--muted)}
+.fs8{font-size:8px;line-height:1.45;color:var(--text)}
+.fs9{font-size:8.8px;line-height:1.48;color:var(--text)}
+.b{font-weight:600;color:var(--cream)}
+.center{text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 · COVER ============ -->
+<section class="page cover">
+  <div class="glow1"></div><div class="glow2"></div><div class="gridbg"></div>
+  <div class="inner">
+    <div class="top"><span>Web-design · Итоговая КТ · 9 этапов</span><span>Борц Алексей · 3ЭД1.24 · 18.12.2026</span></div>
+    <div class="left">
+      <div class="kick">2 проекта · 8 HTML-страниц · живое демо</div>
+      <h1><span class="o">Кадр в меню</span><span class="x">×</span> <span class="c">TypeForma</span></h1>
+      <p class="sub">Редизайн сайта сети кофеен и концепт сайта шрифтовой студии с интерактивным 3D-алфавитом. Девять практических этапов дисциплины: от анализа и референсов до готового адаптивного дизайна, защиты и публикации.</p>
+      <div class="tags">
+        <span class="pill">Редизайн · 3 страницы</span><span class="pill">Калькулятор сметы</span><span class="pill">3D-шрифт</span><span class="pill">26 глифов</span><span class="pill">3 текстуры</span><span class="pill">Адаптив 768 / 320</span>
+      </div>
+    </div>
+    <div class="art">
+      <div class="browser m1">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">alexeyvozya.github.io/web-design-kt/project1-redesign/</span></div>
+        <div class="shot" style="height:68mm"><img src="pdf-assets/p1-index-hero.jpg" alt="Проект 1 — главная «Кадр в меню»"></div>
+      </div>
+      <div class="browser m2">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">alexeyvozya.github.io/web-design-kt/project2-typeforma/</span></div>
+        <div class="shot" style="height:52mm"><img src="pdf-assets/p2-index-hero.jpg" alt="Проект 2 — главная TypeForma"></div>
+      </div>
+      <div class="badge b1">Metal · Neon · Glass</div>
+      <div class="badge b2">9:16 · 1:1 · 16:9</div>
+    </div>
+    <div class="meta">
+      <div><b class="o">9</b><span>этапов · 2 проекта</span></div>
+      <div><b>8</b><span>HTML-страниц</span></div>
+      <div><b class="c">26</b><span>3D-глифов</span></div>
+      <div><b>24</b><span>полных скриншота</span></div>
+      <div><b>0</b><span>ошибок JS</span></div>
+    </div>
+    <div class="live"><b>Живое демо</b>alexeyvozya.github.io/web-design-kt<br>github.com/AlexeyVozya/web-design-kt</div>
+  </div>
+</section>
+
+<!-- ============ 02 · OVERVIEW ============ -->
+<section class="page">
+  <div class="ph"><span>Web-design · итоговая КТ</span><span><b>Состав работы</b> · 9 заданий</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Что сделано</div>
+      <h2 class="t">Два проекта —<br><em>девять этапов</em></h2>
+    </div>
+    <p class="lead">Все практические задания дисциплины собраны в два связанных кейса. Каждый этап — отдельный раздел портфолио с артефактами: анализом, референсами, структурой, прототипами, визуалом, адаптивом, готовым дизайном и защитой.</p>
+  </div>
+  <div class="row grow" style="gap:5mm">
+    <div style="flex:1.65;min-width:0">
+      <table class="tbl tight">
+        <thead><tr><th style="width:6mm">№</th><th style="width:39mm">Этап · тема</th><th>Что сделано</th><th style="width:15mm">Стр.</th></tr></thead>
+        <tbody>
+          <tr><td class="n">01</td><td><b>П1 · Этап 1</b><br><span class="fs7">Тема 2 · ТЗ, референсы, анализ</span></td><td>Разобрано ТЗ, снят скриншот исходного сайта, аудит 7 проблем, подобрано 20 референсов и проверена доступность ссылок.</td><td>3–4</td></tr>
+          <tr><td class="n">02</td><td><b>П1 · Этап 2</b><br><span class="fs7">Тема 3 · Структура</span></td><td>Карта из 3 страниц, 14 смысловых блоков, сквозная шапка и футер, сценарий «узнал → поверил → посчитал → бриф».</td><td>5</td></tr>
+          <tr><td class="n">03</td><td><b>П1 · Этап 3</b><br><span class="fs7">Тема 4 · Прототипы</span></td><td>Wireframes Главной, Работ, Цен и мобильной версии 320: иерархия, сетка 12 колонок, акценты CTA.</td><td>6</td></tr>
+          <tr><td class="n">04</td><td><b>П1 · Этап 4</b><br><span class="fs7">Тема 5 · Визуал</span></td><td>Палитра #14100D / #F4E9D9 / #FF5B22 / #F4C95D, шрифты Unbounded + Onest + JetBrains Mono, 3D-постер, стикеры, бегущая строка.</td><td>7</td></tr>
+          <tr><td class="n">05</td><td><b>П1 · Этап 5</b><br><span class="fs7">Тема 6 · Адаптив</span></td><td>Брейкпоинты 1180 / 980 / 640 / 380 px: сетки, бургер-меню, калькулятор и формы на 768 и 320 px.</td><td>8</td></tr>
+          <tr><td class="n">06</td><td><b>П1 · Этап 6</b><br><span class="fs7">Тема 7 · Готовый дизайн</span></td><td>3 страницы: Главная, Работы (6 кейсов + фильтр), Цены и бриф (3 тарифа, калькулятор, 5 вопросов FAQ, форма).</td><td>9–10</td></tr>
+          <tr><td class="n">07</td><td><b>П1 · Этап 7</b><br><span class="fs7">Тема 8 · Защита</span></td><td>Сравнение «до / после», 3 аргумента с цифрами, мокапы ноутбука и смартфона, план выступления на 5 минут.</td><td>11</td></tr>
+          <tr><td class="n">08</td><td><b>П2 · Задание 1</b><br><span class="fs7">ТЗ, концепция, прототип</span></td><td>TypeForma: 7 блоков главной по ТЗ, 3 стилистики 3D-букв (металл, неон, стекло), 3D-алфавит из 26 глифов, прототип.</td><td>12–13</td></tr>
+          <tr><td class="n">09</td><td><b>П2 · Задание 2</b><br><span class="fs7">Готовый дизайн · десктоп + мобильный</span></td><td>5 страниц: Главная, О студии, Шрифты, 3D Шрифты, Контакты; drag-модель, живой тестер, тема light / dark, адаптив 320.</td><td>14–16</td></tr>
+        </tbody>
+      </table>
+      <div class="row mt2" style="gap:3mm">
+        <div class="card" style="flex:1;padding:2.2mm 2.8mm"><b class="fs8">Стек:</b> <span class="fs7">HTML5, CSS3, JavaScript без библиотек; CSS 3D-экструзия; Playwright + Chrome для QA и скриншотов; GitHub Pages.</span></div>
+        <div class="card" style="flex:1;padding:2.2mm 2.8mm"><b class="fs8">Проверка:</b> <span class="fs7">8 страниц × 3 ширины (1440 / 768 / 320) = 24 проверки: горизонтальный скролл 0, ошибок JS 0.</span></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;min-width:0">
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:2.2mm">
+        <div class="card" style="padding:2.6mm"><div class="num">8</div><div class="kpi-l">HTML-страниц: 3 + 5</div></div>
+        <div class="card" style="padding:2.6mm"><div class="num">9</div><div class="kpi-l">практических заданий</div></div>
+        <div class="card" style="padding:2.6mm"><div class="num">20</div><div class="kpi-l">референсов с ссылками</div></div>
+        <div class="card" style="padding:2.6mm"><div class="num">6</div><div class="kpi-l">кейсов в портфолио П1</div></div>
+        <div class="card" style="padding:2.6mm"><div class="num">26</div><div class="kpi-l">3D-глифов × 3 текстуры</div></div>
+        <div class="card" style="padding:2.6mm"><div class="num">0</div><div class="kpi-l">ошибок JS в консоли</div></div>
+      </div>
+      <div class="card acc">
+        <div class="kick" style="margin-bottom:2mm">Живое демо и код</div>
+        <div style="font:700 12.5px/1.2 'Unbounded',sans-serif;letter-spacing:-.03em;color:var(--cream)">alexeyvozya.github.io/<br>web-design-kt</div>
+        <div class="fs7 mt1">Проект 1: <span class="mono" style="color:var(--orange)">/project1-redesign/index.html</span><br>Проект 2: <span class="mono" style="color:var(--cyan)">/project2-typeforma/index.html</span></div>
+        <div class="hr"></div>
+        <div class="tags"><span class="pill sm acc">HTML / CSS / JS</span><span class="pill sm">GitHub Pages</span><span class="pill sm">исходники в .zip</span></div>
+      </div>
+      <div class="card">
+        <div class="kick" style="margin-bottom:2mm">Инструменты и методы</div>
+        <ul class="ul tight">
+          <li><b>Исследование:</b> аудит исходного сайта, 20 референсов в 4 группах, анализ конкурентов и типографики.</li>
+          <li><b>Проектирование:</b> карта сайта, 12-колоночная сетка, wireframes, дизайн-токены в CSS-переменных.</li>
+          <li><b>Разработка:</b> семантический HTML, адаптивные сетки, доступность (aria, focus, клавиатура для 3D-модели).</li>
+          <li><b>Проверка:</b> Playwright-сценарии взаимодействий и скриншоты 1440 / 768 / 320 px.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>02</b> / 16</span></div>
+</section>
+
+<!-- ============ 03 · P1 E1 ANALYSIS ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 1</b> · ТЗ, референсы, анализ</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 1 · Тема 2</div>
+      <h2 class="t">Аудит исходного сайта:<br><em>что не работало</em></h2>
+    </div>
+    <p class="lead">Исходный сайт «Кадр в меню» — <b>одна страница</b> в бежево-зелёной палитре с серифным заголовком. Задача редизайна — превратить её в сайт motion-студии, который показывает работы, объясняет цену и приводит к брифу.</p>
+  </div>
+  <div class="row" style="gap:3.6mm">
+    <div style="width:103mm;flex:none">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">Исходный сайт «Кадр в меню» — до редизайна</span></div>
+        <div class="shot" style="height:84mm"><img src="shots/old-desktop.png" alt="Исходный сайт Кадр в меню, десктоп"></div>
+      </div>
+      <div class="cap"><b>Было · 1440 px.</b> Один экран с демо, блок «Один сюжет. Три размера», форма брифа и футер. Меню из двух пунктов, цена только «32 000 ₽ за один сюжет».</div>
+    </div>
+    <div style="width:34mm;flex:none">
+      <div class="phone">
+        <div class="pshot" style="height:84mm"><img src="shots/old-mobile.png" alt="Исходный сайт Кадр в меню, мобильная версия"></div>
+      </div>
+      <div class="cap"><b>Было · 320 px.</b> Ссылки меню скрыты, бургера нет.</div>
+    </div>
+    <div class="card grow" style="min-width:0;padding:3.2mm 3.8mm">
+      <div class="sec-h">Что выявлено · 7 проблем</div>
+      <ul class="ul tight" style="font-size:8.8px">
+        <li><b>Нет доказательств.</b> Ни одного кейса: студия не показывает, что умеет.</li>
+        <li><b>Нет портфолио.</b> Один пример ролика вместо коллекции работ и форматов.</li>
+        <li><b>Цена не объяснена.</b> Один тариф «32 000 ₽ за сюжет» — нет пакетов, скидок и ориентиров.</li>
+        <li><b>Расчёт вручную.</b> Клиент не может прикинуть бюджет без переписки.</li>
+        <li><b>Нет FAQ.</b> Возражения («сколько правок?», «кто пишет сценарий?») остаются без ответа.</li>
+        <li><b>Слабая навигация.</b> 2 пункта меню, на мобильном они скрыты, бургера нет.</li>
+        <li><b>Стиль не продаёт motion.</b> Спокойная бежево-зелёная палитра и серифы не передают динамику студии.</li>
+      </ul>
+      <div class="note mt2"><b>Вывод:</b> сайту не хватает структуры воронки — «показать → доказать → посчитать → взять бриф». Это определило карту из трёх страниц и акцент на калькуляторе.</div>
+      <div class="sec-h mt2">Что сохранили и усилили</div>
+      <ul class="ul tight" style="font-size:8.6px">
+        <li><b>Бренд и интонацию:</b> «Кадр в меню», кофейная тема, оффер «Новинка в меню? Покажем её в кадре».</li>
+        <li><b>Форматы и срок:</b> 9:16, 1:1, 16:9 и 5 дней подняли в метрики первого экрана.</li>
+        <li><b>Быстрый бриф:</b> форма осталась, но получила площадку, число сюжетов и ориентир бюджета.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="three mt3">
+    <div class="card acc">
+      <div class="kick" style="margin-bottom:1.6mm">Цель 1 · Доверие</div>
+      <div class="fs8"><b>Показать уровень студии.</b> Отдельная страница «Работы»: 6 кейсов с категорией, форматом, ценой и результатом (например, «+38% к заказам за месяц»).</div>
+    </div>
+    <div class="card acc">
+      <div class="kick" style="margin-bottom:1.6mm">Цель 2 · Прозрачность</div>
+      <div class="fs8"><b>Объяснить цену за 30 секунд.</b> Три тарифа (32 000 / 86 400 / 162 000 ₽), калькулятор с пакетной скидкой и категорией продукта, 5 вопросов FAQ.</div>
+    </div>
+    <div class="card acc">
+      <div class="kick" style="margin-bottom:1.6mm">Цель 3 · Конверсия</div>
+      <div class="fs8"><b>Довести до брифа.</b> Кнопки «Выбрать» и калькулятор ведут к форме #brief: пакет подставляется в селект, остаётся указать контакт, продукт и дату. Плюс CTA в шапке и в конце главной.</div>
+    </div>
+  </div>
+  <div class="card mt2" style="padding:2.8mm 3.4mm">
+    <div class="sec-h" style="margin-bottom:1.8mm">Аудит по 5 критериям: исходный сайт → решение в редизайне</div>
+    <table class="tbl tight" style="font-size:7.9px">
+      <thead><tr><th style="width:22mm">Критерий</th><th style="width:71mm">Исходный сайт</th><th>Решение в редизайне</th></tr></thead>
+      <tbody>
+        <tr><td><b>Структура</b></td><td>1 лендинг, 0 кейсов, 2 пункта меню</td><td>3 страницы, 6 кейсов с фильтром, 14 смысловых блоков</td></tr>
+        <tr><td><b>Доверие</b></td><td>один пример ролика, нет цифр и результатов</td><td>6 кейсов с результатом: +38% к заказам, +24% к чекам, −32% доходимость</td></tr>
+        <tr><td><b>Цена</b></td><td>одна строка «32 000 ₽ за один сюжет»</td><td>3 тарифа (32 000 / 86 400 / 162 000 ₽) и калькулятор сметы с пакетной скидкой</td></tr>
+        <tr><td><b>Навигация</b></td><td>на 320 px ссылки меню скрыты, бургера нет</td><td>4 пункта меню, бургер ≤ 980 px, сквозной CTA «Собрать бриф» в шапке</td></tr>
+        <tr><td><b>Стиль</b></td><td>бежево-зелёная палитра, серифный заголовок</td><td>тёмная сцена #14100D, Unbounded, акцент #FF5B22, 3D-постер и стикеры</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>03</b> / 16</span></div>
+</section>
+
+<!-- ============ 04 · P1 E1 REFERENCES ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 1</b> · 20 референсов</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 1 · Референсы</div>
+      <h2 class="t">20 референсов<br><em>в четырёх группах</em></h2>
+    </div>
+    <p class="lead">Референсы собраны под конкретные задачи: <b>тон для кофейного бренда</b>, <b>подача motion-кейсов</b>, <b>архитектура лендингов</b> и <b>типографика шрифтовых студий</b> для проекта 2. Все ссылки проверены на доступность.</p>
+  </div>
+  <div class="four grow" style="gap:3.4mm;align-content:start">
+    <div class="refcol">
+      <div class="refhead">01 · Кофейни и HoReCa<span>Тон, продукт в кадре, смелые заголовки</span></div>
+      <div class="ref"><span class="rn">01</span><b>Starbucks</b><span class="ru">starbucks.com</span><span>Ритуал и продукт в центре первого экрана, крупные фото.</span></div>
+      <div class="ref"><span class="rn">02</span><b>Blue Bottle Coffee</b><span class="ru">bluebottlecoffee.com</span><span>Чистая сетка, много воздуха, спокойная иерархия.</span></div>
+      <div class="ref"><span class="rn">03</span><b>Oatly</b><span class="ru">oatly.com</span><span>Провокационный tone of voice и смелые заголовки.</span></div>
+      <div class="ref"><span class="rn">04</span><b>Skuratov Coffee</b><span class="ru">skuratov.coffee</span><span>Характер локальной сети кофеен, крупная типографика.</span></div>
+      <div class="ref"><span class="rn">05</span><b>Surf Coffee</b><span class="ru">surfcoffee.ru</span><span>Смелая графика и текстуры на первом экране.</span></div>
+    </div>
+    <div class="refcol">
+      <div class="refhead">02 · Motion и креативные студии<span>Как показывать ролики и экспертизу</span></div>
+      <div class="ref"><span class="rn">06</span><b>BUCK</b><span class="ru">buck.co</span><span>Ритм, монтаж и понятная подача motion-кейсов.</span></div>
+      <div class="ref"><span class="rn">07</span><b>Tendril</b><span class="ru">tendril.ca</span><span>3D и процедурная графика как визуальный язык студии.</span></div>
+      <div class="ref"><span class="rn">08</span><b>Ordinary Folk</b><span class="ru">ordinaryfolk.co</span><span>Движение в продукте, плавные переходы между блоками.</span></div>
+      <div class="ref"><span class="rn">09</span><b>Zajno</b><span class="ru">zajno.com</span><span>Интерактив и анимация без потери читаемости.</span></div>
+      <div class="ref"><span class="rn">10</span><b>Media.Monks</b><span class="ru">mediamonks.com</span><span>Структура больших digital-портфолио и кейсов.</span></div>
+    </div>
+    <div class="refcol">
+      <div class="refhead">03 · Веб-дизайн и интерфейсы<span>Паттерны, CTA, смелые первые экраны</span></div>
+      <div class="ref"><span class="rn">11</span><b>Awwwards</b><span class="ru">awwwards.com</span><span>Тренды, паттерны и критерии оценки работ.</span></div>
+      <div class="ref"><span class="rn">12</span><b>Land-book</b><span class="ru">land-book.com</span><span>Архитектура лендингов и расположение CTA.</span></div>
+      <div class="ref"><span class="rn">13</span><b>Godly</b><span class="ru">godly.website</span><span>Смелые первые экраны и акцентная типографика.</span></div>
+      <div class="ref"><span class="rn">14</span><b>Red Collar</b><span class="ru">redcollar.ru</span><span>Российская студия: бренд и сайт как единая система.</span></div>
+      <div class="ref"><span class="rn">15</span><b>Nimax</b><span class="ru">nimax.ru</span><span>Промо-сайты и интерактивные спецпроекты.</span></div>
+    </div>
+    <div class="refcol">
+      <div class="refhead">04 · Типографика, 3D и шрифты<span>Для проекта 2 «TypeForma»</span></div>
+      <div class="ref"><span class="rn">16</span><b>Inflatable Alphabet Vol. 2</b><span class="ru">inflatable-alphabet-vol2.wannathis.one</span><span>Референс из ТЗ: объёмные буквы, материалы, интерактив.</span></div>
+      <div class="ref"><span class="rn">17</span><b>Contrast Foundry</b><span class="ru">contrastfoundry.com/ru</span><span>Каталог шрифтов, тестер, собственная типографика сайта.</span></div>
+      <div class="ref"><span class="rn">18</span><b>Shriftovik</b><span class="ru">shriftovik.ru</span><span>Кириллические шрифты, витрина и характер бренда.</span></div>
+      <div class="ref"><span class="rn">19</span><b>Type.today</b><span class="ru">type.today/ru</span><span>Каталог, живые тестеры, редакционный стиль.</span></div>
+      <div class="ref"><span class="rn">20</span><b>ParaType</b><span class="ru">paratype.ru</span><span>Классика шрифтового каталога, навигация по коллекции.</span></div>
+    </div>
+  </div>
+  <div class="note mt3"><b>Как применяли:</b> у HoReCa взяли продуктовый первый экран и смелый тон заголовка «Ваш кофе заслуживает кино»; у motion-студий — кейсы с цифрами результата и тёмную «киношную» палитру; у шрифтовых студий — структуру каталога, живой тестер и переключатель начертаний/текстур для TypeForma.</div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>04</b> / 16</span></div>
+</section>
+
+<!-- ============ 05 · P1 E2 STRUCTURE ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 2</b> · Структура сайта</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 2 · Тема 3</div>
+      <h2 class="t">Структура сайта:<br><em>три страницы</em> вместо одной</h2>
+    </div>
+    <p class="lead">Вместо одного лендинга — <b>3 страницы</b> с общей шапкой и футером. Каждая закрывает свой шаг воронки: привлечь внимание, доказать опыт, объяснить цену и собрать бриф.</p>
+  </div>
+  <div class="three" style="gap:3.6mm">
+    <div class="card" style="padding:3.2mm 3.4mm">
+      <div class="fl" style="justify-content:space-between"><span class="kick" style="margin:0">01 · Главная</span><span class="mono fs7" style="color:var(--orange)">index.html</span></div>
+      <div class="fs8 b mt1" style="font-size:10.5px">Продать студию и увести в работы и расчёт</div>
+      <div class="hr" style="margin:2mm 0"></div>
+      <ul class="ul tight">
+        <li><b>Hero:</b> «Ваш кофе заслуживает кино», 3D-постер, CTA «Собрать бриф» и «Смотреть работы», 4 цифры: 12 сек · 3 формата · 5 дней · 32 000 ₽.</li>
+        <li><b>Бегущая строка</b> с форматами и оффером.</li>
+        <li><b>Услуги:</b> 3 карточки: ролик для новинки меню, моушн без съёмочной группы, пакет для сети.</li>
+        <li><b>Избранные работы:</b> 6 карточек с результатом.</li>
+        <li><b>Тарифы:</b> 32 000 / 86 400 / 162 000 ₽ + ссылка на калькулятор.</li>
+        <li><b>Этапы 01–04</b> и финальный CTA-блок с переходом к брифу.</li>
+      </ul>
+      <div class="tags mt2"><span class="pill sm acc">CTA: Собрать бриф</span><span class="pill sm">↗ Работы</span></div>
+    </div>
+    <div class="card" style="padding:3.2mm 3.4mm">
+      <div class="fl" style="justify-content:space-between"><span class="kick" style="margin:0">02 · Работы</span><span class="mono fs7" style="color:var(--orange)">works.html</span></div>
+      <div class="fs8 b mt1" style="font-size:10.5px">Доказать опыт кейсами и форматами</div>
+      <div class="hr" style="margin:2mm 0"></div>
+      <ul class="ul tight">
+        <li><b>Page-hero:</b> «Работы, которые продают» + счётчики: 6 сюжетов, 4 героя в кадре, 3 формата на сюжет.</li>
+        <li><b>Фильтр:</b> Все 06 · Напитки 04 · Выпечка 01 · Десерты 01.</li>
+        <li><b>Мозаика из 6 кейсов:</b> категория, формат 9:16 / 1:1 / 16:9, продукт, результат (+38%, +24%, 2,1×, +17%, −32%, +41%).</li>
+        <li><b>Блок форматов:</b> 9:16 / 1080×1920, 1:1 / 1080×1080, 16:9 / 1920×1080.</li>
+        <li><b>CTA-блок:</b> «Хотите такой же кадр для своей новинки?» → «Собрать бриф ↗».</li>
+      </ul>
+      <div class="tags mt2"><span class="pill sm acc">Фильтр категорий</span><span class="pill sm">6 кейсов</span></div>
+    </div>
+    <div class="card" style="padding:3.2mm 3.4mm">
+      <div class="fl" style="justify-content:space-between"><span class="kick" style="margin:0">03 · Цены и бриф</span><span class="mono fs7" style="color:var(--orange)">prices.html</span></div>
+      <div class="fs8 b mt1" style="font-size:10.5px">Объяснить цену и довести до заявки</div>
+      <div class="hr" style="margin:2mm 0"></div>
+      <ul class="ul tight">
+        <li><b>Page-hero:</b> «Цены без сюрпризов» и ключевые условия: от 32 000 ₽, скидка до 10%, 5 дней.</li>
+        <li><b>Тарифы:</b> Кадр (1 сюжет — 32 000 ₽), Меню (3 сюжета — 86 400 ₽), Сеть (6 сюжетов — 162 000 ₽); кнопки «Выбрать» подставляют пакет в бриф.</li>
+        <li><b>Калькулятор #calc:</b> ползунок сюжетов, категория, название продукта → смета, скидка и состав работ.</li>
+        <li><b>FAQ #faq:</b> 5 вопросов с аккордеоном.</li>
+        <li><b>Бриф #brief:</b> форма «Соберём бриф на ваш ролик»: пакет подставляется кнопками тарифов, поля — контакт, продукт, дата.</li>
+      </ul>
+      <div class="tags mt2"><span class="pill sm acc">Калькулятор за 30 сек</span><span class="pill sm">5 FAQ</span></div>
+    </div>
+  </div>
+  <div class="row mt3 grow" style="gap:3.6mm">
+    <div style="flex:1.55;min-width:0">
+      <div class="sec-h">Путь клиента: 4 шага воронки</div>
+      <div class="four" style="gap:2.6mm">
+        <div class="card dark" style="padding:2.6mm"><div class="num" style="font-size:15px">01</div><div class="fs8 b mt1">Узнал</div><div class="fs7">Hero Главной: оффер, 3D-постер, цифры и бегущая строка.</div><div class="tags mt1"><span class="pill sm">Главная</span></div></div>
+        <div class="card dark" style="padding:2.6mm"><div class="num" style="font-size:15px">02</div><div class="fs8 b mt1">Поверил</div><div class="fs7">Услуги и избранные работы → страница «Работы» с 6 кейсами и фильтром.</div><div class="tags mt1"><span class="pill sm">Работы</span></div></div>
+        <div class="card dark" style="padding:2.6mm"><div class="num" style="font-size:15px">03</div><div class="fs8 b mt1">Посчитал</div><div class="fs7">Тарифы → калькулятор: сюжеты, категория, скидка, итоговая смета.</div><div class="tags mt1"><span class="pill sm">Цены</span></div></div>
+        <div class="card dark" style="padding:2.6mm"><div class="num" style="font-size:15px">04</div><div class="fs8 b mt1">Оставил бриф</div><div class="fs7">FAQ снимает возражения, форма брифа переносит расчёт в заявку.</div><div class="tags mt1"><span class="pill sm">Бриф</span></div></div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;min-width:0">
+      <div class="sec-h">Сквозные элементы</div>
+      <div class="two" style="gap:2.6mm">
+        <div><div class="fs8 b">Шапка</div><div class="fs7">Логотип, 4 пункта меню (Главная, Работы, Цены и бриф, Вопросы), CTA «Собрать бриф ↗», на ≤980 px — бургер с выпадающим меню.</div></div>
+        <div><div class="fs8 b">Футер</div><div class="fs7">4 колонки: бренд, меню, услуги, контакты (телефон, e-mail, Telegram) и строка «© 2026 „Кадр в меню“. Учебный проект».</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>05</b> / 16</span></div>
+</section>
+
+<!-- ============ 06 · P1 E3 PROTOTYPES ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 3</b> · Прототипирование</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 3 · Тема 4</div>
+      <h2 class="t">Прототипы страниц<br><em>и мобильной версии</em></h2>
+    </div>
+    <p class="lead">Сначала — каркас и иерархия, затем визуал. Прототипы показывают порядок блоков, главный акцент каждого экрана и поведение сетки на мобильном.</p>
+  </div>
+  <div class="row" style="gap:3.2mm;align-items:stretch">
+    <!-- Главная -->
+    <div style="width:91mm;flex:none;display:flex;flex-direction:column">
+      <div class="wf grow" style="min-height:112mm">
+        <div class="wf-bar"><span class="wf-dots"><i></i><i></i><i></i></span><span>Главная · 1440</span><span>✓</span></div>
+        <div class="wf-body">
+          <div class="wf-box" style="justify-content:space-between;flex-direction:row"><span>Лого</span><span>Услуги · Работы · Цены · Вопросы</span><span>CTA ↗</span></div>
+          <div class="wf-row" style="grid-template-columns:1.25fr 1fr"><div class="wf-box solid" style="height:22mm">Hero · H1 + 2 CTA</div><div class="wf-box fill" style="height:22mm">3D-постер</div></div>
+          <div class="wf-box" style="height:5mm">Бегущая строка · оффер</div>
+          <div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><div class="wf-box" style="height:8mm">Услуга 01</div><div class="wf-box" style="height:8mm">Услуга 02</div><div class="wf-box" style="height:8mm">Услуга 03</div></div>
+          <div class="wf-box fill" style="height:15mm">Избранные работы · 6 карточек</div>
+          <div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><div class="wf-box" style="height:8mm">32 000 ₽</div><div class="wf-box" style="height:8mm">86 400 ₽</div><div class="wf-box" style="height:8mm">162 000 ₽</div></div>
+          <div class="wf-box" style="height:6mm">Этапы 01–04</div>
+          <div class="wf-box solid" style="height:8mm">CTA · Собрать бриф</div>
+          <div class="wf-box" style="height:7mm">Футер · 4 колонки</div>
+        </div>
+      </div>
+      <div class="cap"><b>Главная.</b> Первый экран продаёт услугу, ниже — доказательства, цена и сквозной CTA.</div>
+    </div>
+    <!-- Работы -->
+    <div style="width:67mm;flex:none;display:flex;flex-direction:column">
+      <div class="wf grow" style="min-height:112mm">
+        <div class="wf-bar"><span class="wf-dots"><i></i><i></i><i></i></span><span>Работы · 1440</span><span>✓</span></div>
+        <div class="wf-body">
+          <div class="wf-box solid" style="height:13mm">Page-hero · H1 + счётчики</div>
+          <div class="wf-row" style="grid-template-columns:repeat(4,1fr)"><div class="wf-box solid" style="height:5mm">Все 06</div><div class="wf-box" style="height:5mm">04</div><div class="wf-box" style="height:5mm">01</div><div class="wf-box" style="height:5mm">01</div></div>
+          <div class="wf-row" style="grid-template-columns:repeat(2,1fr)"><div class="wf-box fill" style="height:20mm">Кейс 01</div><div class="wf-box fill" style="height:20mm">Кейс 02</div></div>
+          <div class="wf-row" style="grid-template-columns:repeat(2,1fr)"><div class="wf-box fill" style="height:20mm">Кейс 03</div><div class="wf-box fill" style="height:20mm">Кейс 04</div></div>
+          <div class="wf-row" style="grid-template-columns:repeat(2,1fr)"><div class="wf-box fill" style="height:20mm">Кейс 05</div><div class="wf-box fill" style="height:20mm">Кейс 06</div></div>
+          <div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><div class="wf-box" style="height:11mm">9:16</div><div class="wf-box" style="height:11mm">1:1</div><div class="wf-box" style="height:11mm">16:9</div></div>
+          <div class="wf-box solid" style="height:7mm">CTA · Обсудить ролик</div>
+          <div class="wf-box" style="height:7mm">Футер</div>
+        </div>
+      </div>
+      <div class="cap"><b>Работы.</b> Фильтр по категориям, сетка 2×3, форматы и CTA.</div>
+    </div>
+    <!-- Цены -->
+    <div style="width:67mm;flex:none;display:flex;flex-direction:column">
+      <div class="wf grow" style="min-height:112mm">
+        <div class="wf-bar"><span class="wf-dots"><i></i><i></i><i></i></span><span>Цены и бриф · 1440</span><span>✓</span></div>
+        <div class="wf-body">
+          <div class="wf-box solid" style="height:12mm">Page-hero · Цены без сюрпризов</div>
+          <div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><div class="wf-box" style="height:15mm">Кадр<br>32 000 ₽</div><div class="wf-box solid" style="height:15mm">Меню<br>86 400 ₽</div><div class="wf-box" style="height:15mm">Сеть<br>162 000 ₽</div></div>
+          <div class="wf-row" style="grid-template-columns:1.15fr 1fr"><div class="wf-box" style="height:20mm">Параметры: ползунок, категория, продукт</div><div class="wf-box solid" style="height:20mm">Смета: 86 400 ₽</div></div>
+          <div class="wf-box" style="height:12mm">FAQ · 5 вопросов</div>
+          <div class="wf-box" style="height:14mm">Бриф · форма + ориентир</div>
+          <div class="wf-box solid" style="height:7mm">CTA · Собрать бриф</div>
+          <div class="wf-box" style="height:7mm">Футер</div>
+        </div>
+      </div>
+      <div class="cap"><b>Цены и бриф.</b> Тарифы → калькулятор → FAQ → форма заявки.</div>
+    </div>
+    <!-- Мобильная -->
+    <div style="width:31mm;flex:none;display:flex;flex-direction:column">
+      <div class="wf grow" style="min-height:112mm">
+        <div class="wf-bar" style="padding:0 1.2mm"><span>320</span><span>≡</span></div>
+        <div class="wf-body" style="padding:1.2mm;gap:1mm">
+          <div class="wf-row" style="grid-template-columns:1fr 1fr"><div class="wf-box" style="height:5mm">Лого</div><div class="wf-box" style="height:5mm">☰</div></div>
+          <div class="wf-box solid" style="height:22mm">Hero<br>H1 + CTA</div>
+          <div class="wf-box fill" style="height:12mm">3D-постер</div>
+          <div class="wf-box" style="height:8mm">Услуги · 1 колонка</div>
+          <div class="wf-box fill" style="height:12mm">Работы · стек</div>
+          <div class="wf-box" style="height:8mm">Тарифы · стек</div>
+          <div class="wf-box solid" style="height:12mm">Калькулятор</div>
+          <div class="wf-box" style="height:8mm">FAQ · аккордеон</div>
+          <div class="wf-box" style="height:8mm">Бриф · форма</div>
+          <div class="wf-box" style="height:6mm">Футер · 1 колонка</div>
+        </div>
+      </div>
+      <div class="cap"><b>Мобильный.</b> 1 колонка, бургер, калькулятор и форма на всю ширину.</div>
+    </div>
+  </div>
+  <div class="three mt3">
+    <div class="card" style="padding:2.6mm 3mm"><div class="fs8 b">Сетка</div><div class="fs7 mt1">12 колонок на десктопе, 6 на планшете и 1 на мобильном; контейнер 1440 px, боковые отступы 60 → 36 → 20 px.</div></div>
+    <div class="card" style="padding:2.6mm 3mm"><div class="fs8 b">Иерархия</div><div class="fs7 mt1">На каждом экране один главный акцент (оранжевая кнопка) и один смысловой заголовок; вторичные действия — контурные.</div></div>
+    <div class="card" style="padding:2.6mm 3mm"><div class="fs8 b">Мобильные паттерны</div><div class="fs7 mt1">Бургер-меню с 4 пунктами, горизонтальные фильтры-чипы, ползунок с крупным значением, поля формы высотой 48–52 px.</div></div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>06</b> / 16</span></div>
+</section>
+
+<!-- ============ 07 · P1 E4 VISUAL ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 4</b> · Визуальное оформление</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 4 · Тема 5</div>
+      <h2 class="t">Визуальный язык:<br><em>тёмная сцена, тёплый свет</em></h2>
+    </div>
+    <p class="lead">Стиль продаёт motion: тёмный «кинозальный» фон, тёплый сливочный текст и <b>оранжевый акцент</b>, который ведёт по всем CTA. Геометрический Unbounded в заголовках и спокойный Onest в тексте.</p>
+  </div>
+  <div class="row grow" style="gap:4mm">
+    <div class="col" style="width:92mm;flex:none">
+      <div>
+        <div class="sec-h">Палитра · 4 токена</div>
+        <div class="two" style="gap:2.2mm">
+          <div class="swatch" style="background:#14100D;color:#F4E9D9"><b>#14100D</b><span>графит-сцена</span></div>
+          <div class="swatch" style="background:#F4E9D9;color:#14100D"><b>#F4E9D9</b><span>сливки · текст</span></div>
+          <div class="swatch" style="background:#FF5B22;color:#1B0B05"><b>#FF5B22</b><span>апельсин · акцент</span></div>
+          <div class="swatch" style="background:#F4C95D;color:#2B1D06"><b>#F4C95D</b><span>масло · подсветка</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h">Шрифты · 3 роли</div>
+        <div class="card" style="padding:2.8mm 3mm">
+          <div class="fl" style="justify-content:space-between"><b class="fs7">Unbounded · 500–900</b><span class="fs7">заголовки, цифры</span></div>
+          <div style="font:800 16px/1 'Unbounded',sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin-top:1.6mm">Ваш кофе заслуживает кино</div>
+        </div>
+        <div class="card mt1" style="padding:2.8mm 3mm">
+          <div class="fl" style="justify-content:space-between"><b class="fs7">Onest · 400–700</b><span class="fs7">основной текст</span></div>
+          <div style="font:500 10.5px/1.38 'Onest',sans-serif;margin-top:1.6mm">Пришлите фото и логотип — сделаем 12-секундный ролик, в котором название, цена и предложение понятны без звука.</div>
+        </div>
+        <div class="card mt1" style="padding:2.8mm 3mm">
+          <div class="fl" style="justify-content:space-between"><b class="fs7">JetBrains Mono · 400–700</b><span class="fs7">подписи, метки</span></div>
+          <div class="mono" style="font-size:8.2px;letter-spacing:.12em;text-transform:uppercase;margin-top:1.6mm;color:var(--butter)">9:16 · 1:1 · 16:9 &nbsp;/ 12 СЕК &nbsp;/ 5 ДНЕЙ</div>
+        </div>
+      </div>
+      <div class="card acc">
+        <div class="sec-h" style="margin-bottom:1.6mm">Графика и приёмы</div>
+        <div class="fs7">3D-постер с овальным «стикером» и ценой на первом экране · стикеры-плашки 9:16 / 1:1 / 16:9 · бегущая строка · крупные цифры 32 000 ₽ · стрелки ↗ · скругления 16–28 px · зерно и мягкие тени.</div>
+      </div>
+      <div class="card">
+        <div class="sec-h" style="margin-bottom:2mm">Кнопки, плашки, сетка</div>
+        <div class="tags" style="margin-bottom:2mm"><span class="pill acc" style="font-size:7.2px;padding:1.7mm 3.2mm">Собрать бриф ↗</span><span class="pill" style="font-size:7.2px;padding:1.7mm 3.2mm">Смотреть работы →</span><span class="pill" style="background:#F4E9D9;color:#14100D;border-color:#F4E9D9">9:16</span><span class="pill" style="border-color:var(--butter);color:var(--butter)">5 дней</span></div>
+        <div class="fs7"><b class="b">Радиусы:</b> кнопки 99 px, карточки 22–28 px, постер 32 px. <b class="b">Тени:</b> мягкие, тёплые, без жёстких рамок. <b class="b">Сетка:</b> 12 колонок, контейнер 1440 px, боковые отступы 60 → 36 → 18 px.</div>
+      </div>
+    </div>
+    <div class="col grow" style="min-width:0">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">project1-redesign/index.html — Hero</span></div>
+        <div class="shot" style="height:80mm"><img src="pdf-assets/p1-index-hero.jpg" alt="Hero главной страницы"></div>
+      </div>
+      <div class="row" style="gap:3.2mm">
+        <div style="flex:1;min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">#services — Услуги</span></div>
+            <div class="shot" style="height:52mm"><img src="pdf-assets/p1-index-services.jpg" alt="Блок услуг"></div>
+          </div>
+          <div class="cap"><b>Тёмные карточки услуг</b> с оранжевым номером и метками форматов.</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">#works — Избранные работы</span></div>
+            <div class="shot" style="height:52mm"><img src="pdf-assets/p1-index-works.jpg" alt="Избранные работы"></div>
+          </div>
+          <div class="cap"><b>Светлая «бумажная» полоса</b> с мозаикой работ и результатами в карточках.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>07</b> / 16</span></div>
+</section>
+
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 5</b> · Адаптация 768 / 320</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 5 · Тема 6</div>
+      <h2 class="t">Адаптив 768 и 320:<br><em>ничего не выпадает</em></h2>
+    </div>
+    <p class="lead">Все три страницы проверены на 1440, 768 и 320 px. На планшете сетки перестраиваются, на мобильном — складываются в одну колонку, меню уходит в бургер, калькулятор и формы остаются рабочими.</p>
+  </div>
+  <div class="row" style="gap:3.4mm;align-items:flex-start">
+    <div style="width:90mm;flex:none">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">768 px · Главная — бургер и hero в одну колонку</span></div>
+        <div class="shot" style="height:90mm"><img src="pdf-assets/p1-t-index-top.jpg" alt="Главная на 768 px"></div>
+      </div>
+    </div>
+    <div style="width:52mm;flex:none">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">768 px · Калькулятор</span></div>
+        <div class="shot" style="height:86mm"><img src="pdf-assets/p1-t-prices-calc.jpg" alt="Калькулятор на 768 px"></div>
+      </div>
+    </div>
+    <div style="width:31mm;flex:none">
+      <div class="phone">
+        <div class="pshot" style="height:104mm"><img src="pdf-assets/p1-m-index-hero.jpg" alt="Главная на 320 px"></div>
+      </div>
+      <div class="cap center"><b>320 · Главная</b></div>
+    </div>
+    <div style="width:31mm;flex:none">
+      <div class="phone">
+        <div class="pshot" style="height:104mm"><img src="pdf-assets/p1-m-prices-calc.jpg" alt="Калькулятор на 320 px"></div>
+      </div>
+      <div class="cap center"><b>320 · Калькулятор</b></div>
+    </div>
+    <div class="card grow" style="min-width:0">
+      <div class="sec-h">Проверка вёрстки · Playwright</div>
+      <table class="tbl tight" style="font-size:7.6px">
+        <thead><tr><th>Проверка</th><th>Результат</th></tr></thead>
+        <tbody>
+          <tr><td><b>1440 px</b></td><td>1440 = 1440 · скролл <b class="acc">0 px ✓</b></td></tr>
+          <tr><td><b>768 px</b></td><td>768 = 768 · скролл <b class="acc">0 px ✓</b></td></tr>
+          <tr><td><b>320 px</b></td><td>320 = 320 · скролл <b class="acc">0 px ✓</b></td></tr>
+          <tr><td>Ошибки JS</td><td><b class="acc">0</b> на 9 проверках</td></tr>
+          <tr><td>Калькулятор · 3 сюжета</td><td>86 400 ₽ <b class="acc">✓</b></td></tr>
+          <tr><td>Фильтр «Напитки»</td><td>4 кейса из 6 <b class="acc">✓</b></td></tr>
+          <tr><td>Бургер ≤ 980 px</td><td>4 пункта меню <b class="acc">✓</b></td></tr>
+        </tbody>
+      </table>
+      <div class="note mt2" style="font-size:7.6px"><b>Без горизонтального скролла:</b> на 320 px самая узкая колонка — 280 px контента; длинные заголовки и цены переносятся, таблица тарифов и калькулятор складываются в стек.</div>
+    </div>
+  </div>
+  <div class="card mt2" style="padding:2.8mm 3.4mm">
+    <div class="sec-h" style="margin-bottom:1.8mm">Брейкпоинты в styles.css: что меняется на каждой ширине</div>
+    <table class="tbl tight" style="font-size:7.8px">
+      <thead><tr><th style="width:22mm">Ширина</th><th style="width:79mm">Сетка и блоки</th><th style="width:85mm">Меню, формы, калькулятор</th><th>Типографика</th></tr></thead>
+      <tbody>
+        <tr><td><b>1440 px</b> · база</td><td>12 колонок, контейнер 1440 px; hero 2 колонки, услуги 3, тарифы 3</td><td>4 пункта меню + CTA в шапке; калькулятор в 2 колонки</td><td>H1 46–94 px · H2 34–62 px</td></tr>
+        <tr><td><b>≤ 1180 px</b></td><td>--pad 36 px; hero 7 / 5 колонок, услуги и мозаика работ плотнее</td><td>без изменений</td><td>H1 44–74 px</td></tr>
+        <tr><td><b>≤ 980 px</b></td><td>услуги, тарифы, калькулятор и CTA в 1 колонку; шаги 2 × 2; футер 2 колонки</td><td>бургер-меню (4 пункта), CTA скрывается из шапки; смета под параметрами</td><td>отступы секций 80 px</td></tr>
+        <tr><td><b>≤ 640 px</b></td><td>мозаика работ, шаги и футер в 1 колонку; --pad 18 px</td><td>поля и кнопки на всю ширину, высота кнопок 52 px</td><td>H1 hero 38–56 px · H2 23–34 px</td></tr>
+        <tr><td><b>≤ 380 px</b></td><td>hero-stage scale 0.92, компактные отступы</td><td>кнопки padding 18 px; сумма 86 400 ₽ читается без масштаба</td><td>H1 27–34 px · цифры 19 px</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>08</b> / 16</span></div>
+</section>
+
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 6</b> · Готовый дизайн · Главная</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 6 · Тема 7 · Готовый дизайн</div>
+      <h2 class="t">Главная:<br><em>продаёт с первого экрана</em></h2>
+    </div>
+    <p class="lead">Страница собирает воронку целиком: оффер и 3D-постер → три услуги → 6 работ с цифрами → тарифы → этапы 01–04 → бриф. Всё — на одной странице, с переходами в «Работы» и «Цены».</p>
+  </div>
+  <div class="row" style="gap:3.6mm">
+    <div style="width:155mm;flex:none">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">alexeyvozya.github.io/web-design-kt/project1-redesign/index.html</span></div>
+        <div class="shot" style="height:87mm"><img src="pdf-assets/p1-index-hero.jpg" alt="Главная страница Кадр в меню — hero"></div>
+      </div>
+      <div class="cap"><b>Первый экран:</b> H1 «Ваш кофе заслуживает кино», подзаголовок, два CTA, 4 метрики (12 сек · 3 формата · 5 дней · 32 000 ₽) и 3D-постер со стикерами и раскадровкой кадров 01–03.</div>
+    </div>
+    <div class="col grow" style="min-width:0;gap:2.4mm">
+      <div class="row" style="gap:2.4mm">
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url">#services — Что мы делаем</span></div><div class="shot" style="height:27mm"><img src="pdf-assets/p1-index-services.jpg" alt="Услуги"></div></div>
+          <div class="cap"><b>Услуги</b> — 3 карточки: меню, графика, сеть</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url">#works — Избранные кадры</span></div><div class="shot" style="height:27mm"><img src="pdf-assets/p1-index-works.jpg" alt="Избранные работы"></div></div>
+          <div class="cap"><b>Работы</b> — 6 карточек с результатом</div>
+        </div>
+      </div>
+      <div class="row" style="gap:2.4mm">
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url">#pricing — Понятная цена без сюрпризов</span></div><div class="shot" style="height:27mm"><img src="pdf-assets/p1-index-pricing.jpg" alt="Тарифы"></div></div>
+          <div class="cap"><b>Тарифы</b> — 3 пакета: Кадр, Меню, Сеть</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url">#brief — Следующий кадр</span></div><div class="shot" style="height:27mm"><img src="pdf-assets/p1-index-brief.jpg" alt="Форма брифа"></div></div>
+          <div class="cap"><b>CTA и бриф</b> — «Новинка в меню? Покажем её в кадре»</div>
+        </div>
+      </div>
+      <div class="card acc" style="padding:2.6mm 3mm">
+        <div class="fs7"><b class="b">Сквозные элементы.</b> <b>Шапка:</b> лого, 4 пункта меню (Главная · Работы · Цены и бриф · Вопросы) и CTA «Собрать бриф ↗»; на ≤ 980 px — бургер. <b>Футер:</b> 4 колонки — бренд, навигация, услуги, контакты (+7 999 000-00-00, hello@kadrvmenu.ru, @kadrvmenu). <b>Ритм:</b> тёмные секции чередуются со светлой «бумажной» полосой работ.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card mt3" style="padding:2.8mm 3.4mm">
+    <div class="sec-h" style="margin-bottom:1.8mm">Структура главной: 7 блоков сверху вниз</div>
+    <table class="tbl tight" style="font-size:7.8px">
+      <thead><tr><th style="width:7mm">№</th><th style="width:36mm">Блок</th><th>Что внутри</th><th style="width:48mm">Цифры и факты</th></tr></thead>
+      <tbody>
+        <tr><td class="n">01</td><td><b>Hero</b></td><td>H1 «Ваш кофе заслуживает кино», подзаголовок, CTA «Собрать бриф ↗» и «Смотреть работы →», 3D-постер со стикерами и 4 метрики</td><td>12 сек · 3 формата · 5 дней · 32 000 ₽</td></tr>
+        <tr><td class="n">02</td><td><b>Бегущая строка</b></td><td>«Новинка в меню — покажем в кадре», форматы, срок, цена и «без съёмочной группы»</td><td>9:16 · 1:1 · 16:9</td></tr>
+        <tr><td class="n">03</td><td><b>Услуги</b></td><td>3 карточки: ролик для новинки меню, моушн без съёмочной группы, пакет для кофейни или сети</td><td>12 сек · 2 раунда правок · −10%</td></tr>
+        <tr><td class="n">04</td><td><b>Избранные работы</b></td><td>6 карточек: продукт, площадка, формат и результат; ссылка «Все 6 историй →» на works.html</td><td>+38% · +24% · 2,1× · +17% · −32% · +41%</td></tr>
+        <tr><td class="n">05</td><td><b>Тарифы</b></td><td>3 пакета: Кадр (1 сюжет), Меню (3 сюжета, −10%), Сеть (6 сюжетов); кнопки «Выбрать» ведут в prices.html#brief</td><td>32 000 / 86 400 / 162 000 ₽</td></tr>
+        <tr><td class="n">06</td><td><b>Этапы 01–04</b></td><td>Бриф за 15 минут → сценарий и раскадровка → аниматик и черновик → три MP4 и исходники</td><td>Дни 1 → 5</td></tr>
+        <tr><td class="n">07</td><td><b>CTA и бриф</b></td><td>«Новинка в меню? Покажем её в кадре», кнопка «Рассчитать стоимость →» и форма «Короткий бриф» (3 поля)</td><td>ответ в рабочий день</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>09</b> / 16</span></div>
+</section>
+
+<!-- ============ 10 · P1 E6 WORKS & PRICES ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 6</b> · Готовый дизайн · Работы и Цены</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 6 · Тема 7 · Готовый дизайн</div>
+      <h2 class="t">Работы и Цены:<br><em>доказательства и расчёт</em></h2>
+    </div>
+    <p class="lead">«Работы» отвечают на вопрос «а вы умеете?», «Цены и бриф» — на вопрос «сколько это стоит и что я получу?». Обе страницы продолжают тёмно-светлый ритм Главной.</p>
+  </div>
+  <div class="row" style="gap:5mm">
+    <div class="col" style="flex:1;min-width:0">
+      <div class="fl" style="justify-content:space-between"><div class="kick" style="margin:0">02 · works.html</div><span class="tags"><span class="pill sm">6 кейсов</span><span class="pill sm">фильтр</span><span class="pill sm">3 формата</span></span></div>
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">project1-redesign/works.html — Работы, которые продают</span></div>
+        <div class="shot" style="height:50mm"><img src="pdf-assets/p1-works-hero.jpg" alt="Работы — первый экран"></div>
+      </div>
+      <div class="row" style="gap:2.2mm;align-items:flex-start">
+        <div style="width:64mm;flex:none">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">Мозаика 6 кейсов</span></div>
+            <div class="shot" style="height:56mm"><img src="pdf-assets/p1-works-grid.jpg" alt="Мозаика работ"></div>
+          </div>
+        </div>
+        <div class="col grow" style="gap:1.6mm;min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">Фильтр: Напитки → 4 из 6</span></div>
+            <div class="shot" style="height:26mm"><img src="pdf-assets/p1-works-filter.jpg" alt="Работы с фильтром Напитки"></div>
+          </div>
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">Форматы 9:16 · 1:1 · 16:9</span></div>
+            <div class="shot" style="height:17mm"><img src="pdf-assets/p1-works-formats.jpg" alt="Форматы роликов"></div>
+          </div>
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">CTA «Нужен такой же кадр?»</span></div>
+            <div class="shot" style="height:17mm"><img src="pdf-assets/p1-works-cta.jpg" alt="CTA-блок"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>Фильтр:</b> Все 06 · Напитки 04 · Выпечка 01 · Десерты 01 — переключает карточки без перезагрузки. <b>Кейсы:</b> «Латте с корицей» (+38% к заказам за месяц), «Матча-латте» (+24%), «Лавандовый раф», «Какао с маршмеллоу», «Круассан с миндалём» (+17%), «Бородинский» (−32% возвратов).</div>
+    </div>
+    <div class="col" style="flex:1;min-width:0">
+      <div class="fl" style="justify-content:space-between"><div class="kick" style="margin:0">03 · prices.html</div><span class="tags"><span class="pill sm">3 тарифа</span><span class="pill sm">калькулятор</span><span class="pill sm">FAQ + бриф</span></span></div>
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">project1-redesign/prices.html — Цены без сюрпризов</span></div>
+        <div class="shot" style="height:61mm"><img src="pdf-assets/p1-prices-pricing.jpg" alt="Тарифы"></div>
+      </div>
+      <div class="row" style="gap:2.4mm;align-items:flex-start">
+        <div style="width:70mm;flex:none">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">Калькулятор · 3 сюжета + сеть</span></div>
+            <div class="shot" style="height:43mm"><img src="pdf-assets/p1-prices-calc-net.jpg" alt="Калькулятор сметы"></div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">FAQ · 5 вопросов</span></div>
+            <div class="shot" style="height:40mm"><img src="pdf-assets/p1-prices-faq.jpg" alt="Частые вопросы"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card acc" style="padding:2.4mm 2.8mm">
+        <div class="sec-h" style="margin-bottom:1.6mm">Цифры калькулятора · проверено</div>
+        <div class="four" style="gap:2mm">
+          <div><div class="mono" style="font-size:10.5px;font-weight:700;color:var(--orange)">32 000 ₽</div><div class="fs7">1–2 сюжета</div></div>
+          <div><div class="mono" style="font-size:10.5px;font-weight:700;color:var(--orange)">86 400 ₽</div><div class="fs7">3 сюжета · −10%</div></div>
+          <div><div class="mono" style="font-size:10.5px;font-weight:700;color:var(--orange)">162 000 ₽</div><div class="fs7">6 сюжетов · −16%</div></div>
+          <div><div class="mono" style="font-size:10.5px;font-weight:700;color:var(--orange)">99 360 ₽</div><div class="fs7">3 сюжета + сеть ×1,15</div></div>
+        </div>
+        <div class="fs7 mt1">Формула: сюжеты × ставка пакета × коэффициент категории (напиток ×1 · выпечка ×1,05 · десерт ×1,08 · сеть ×1,15). Пакеты уже включают скидку: 3–5 сюжетов — 28 800 ₽/шт., 6 — 27 000 ₽/шт.</div>
+      </div>
+    </div>
+  </div>
+  <div class="note mt2">На странице «Цены и бриф» также есть форма брифа с автоподстановкой выбранного тарифа и ориентиром бюджета, 5 вопросов FAQ и кнопки тарифов, которые переносят пакет в форму.</div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>10</b> / 16</span></div>
+</section>
+
+<!-- ============ 11 · P1 E7 DEFENSE ============ -->
+<section class="page">
+  <div class="ph"><span>Проект 1 · «Кадр в меню»</span><span><b>Этап 7</b> · Защита проекта · 5 минут</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 1 · Этап 7 · Тема 8 · Защита</div>
+      <h2 class="t">Защита: <em>до → после</em><br>и аргументы</h2>
+    </div>
+    <p class="lead">Презентация в стилистике сайта: фон <b>#14100D</b>, акцент <b>#FF5B22</b>, Unbounded + Onest. Ознакомительный экран — титул «Кадр в меню. Редизайн сайта», далее 4 смысловых слайда и выводы. Хронометраж — 5 минут.</p>
+  </div>
+  <div class="row" style="gap:4mm;align-items:flex-start">
+    <div style="flex:1;min-width:0">
+      <div class="row" style="gap:2.6mm;align-items:center">
+        <div style="flex:1;min-width:0">
+          <div class="kick" style="margin-bottom:1.4mm">До · исходный сайт</div>
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">1 страница · 2 ссылки · 1 тариф</span></div>
+            <div class="shot" style="height:54mm"><img src="shots/old-desktop.png" alt="Сайт до редизайна"></div>
+          </div>
+        </div>
+        <div style="flex:none;font:700 17px/1 'Unbounded',sans-serif;color:var(--orange);padding-top:8mm">→</div>
+        <div style="flex:1.25;min-width:0">
+          <div class="kick" style="margin-bottom:1.4mm">После · редизайн</div>
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">3 страницы · 6 кейсов · 3 тарифа · калькулятор</span></div>
+            <div class="shot" style="height:54mm"><img src="pdf-assets/p1-index-hero.jpg" alt="Сайт после редизайна"></div>
+          </div>
+        </div>
+      </div>
+      <div class="three mt2" style="gap:2.8mm">
+        <div class="card" style="padding:2.6mm 2.8mm">
+          <div class="kick" style="margin-bottom:1.6mm;font-size:6.4px">Аргумент 1 · Структура</div>
+          <div class="fs7"><b class="b">Было:</b> 1 страница, 0 кейсов. <b class="b">Стало:</b> 3 страницы, 6 кейсов с измеримым результатом: +38% к заказам за месяц, +24% к чекам, +17% к выручке, +41% к продажам, −32% возвратов.</div>
+        </div>
+        <div class="card" style="padding:2.6mm 2.8mm">
+          <div class="kick" style="margin-bottom:1.6mm;font-size:6.4px">Аргумент 2 · Цена</div>
+          <div class="fs7"><b class="b">Было:</b> одна цена 32 000 ₽. <b class="b">Стало:</b> 3 тарифа (32 000 / 86 400 / 162 000 ₽), калькулятор считает смету за 30 секунд с учётом скидки и категории, 5 вопросов FAQ снимают возражения.</div>
+        </div>
+        <div class="card" style="padding:2.6mm 2.8mm">
+          <div class="kick" style="margin-bottom:1.6mm;font-size:6.4px">Аргумент 3 · Стиль и адаптив</div>
+          <div class="fs7"><b class="b">Было:</b> спокойные бежево-зелёные тона, мобильное меню скрыто. <b class="b">Стало:</b> «кинозальный» тёмный стиль с оранжевым акцентом, 3D-постер, бургер-меню, 768/320 без горизонтального скролла.</div>
+        </div>
+      </div>
+      <div class="card mt2" style="padding:2.8mm 3.2mm">
+        <div class="sec-h" style="margin-bottom:1.8mm">Было → стало в цифрах</div>
+        <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:2.4mm">
+          <div><div class="num" style="font-size:15px;white-space:nowrap">1 → 3</div><div class="kpi-l" style="margin-top:.8mm">страницы: Главная, Работы, Цены и бриф</div></div>
+          <div><div class="num" style="font-size:15px;white-space:nowrap">0 → 6</div><div class="kpi-l" style="margin-top:.8mm">кейсов с измеримым результатом</div></div>
+          <div><div class="num" style="font-size:15px;white-space:nowrap">1 → 3</div><div class="kpi-l" style="margin-top:.8mm">тарифа: 32 000 / 86 400 / 162 000 ₽</div></div>
+          <div><div class="num" style="font-size:15px;white-space:nowrap">0 → 5</div><div class="kpi-l" style="margin-top:.8mm">вопросов в FAQ с ответами</div></div>
+          <div><div class="num" style="font-size:15px;white-space:nowrap">0 → 4</div><div class="kpi-l" style="margin-top:.8mm">брейкпоинта в CSS: 1180 / 980 / 640 / 380</div></div>
+          <div><div class="num" style="font-size:15px;white-space:nowrap">≤ 980</div><div class="kpi-l" style="margin-top:.8mm">px — бургер вместо скрытой навигации</div></div>
+        </div>
+        <div class="fs7 mt2">Один тариф за 32 000 ₽ вырос в три пакета со скидкой за объём, а статичный «ориентир по бюджету» из старой формы заменил калькулятор сметы с категориями напиток / выпечка / десерт и коэффициентом сети ×1,15.</div>
+      </div>
+    </div>
+    <div style="width:86mm;flex:none">
+      <div class="kick" style="margin-bottom:1.6mm">Мокапы · ноутбук и смартфон</div>
+      <div class="laptop">
+        <div style="height:46mm;overflow:hidden;background:#000"><img src="pdf-assets/p1-index-hero.jpg" alt="Мокап ноутбука" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div>
+      </div>
+      <div class="laptop-base"></div>
+      <div class="row mt3" style="gap:3mm;align-items:flex-start">
+        <div class="phone" style="width:24mm">
+          <div class="pshot" style="height:62mm"><img src="pdf-assets/p1-m-index-hero.jpg" alt="Мокап смартфона"></div>
+        </div>
+        <div class="card grow" style="padding:2.4mm 2.6mm">
+          <div class="fs7"><b class="b">Мокапы показывают,</b> как сайт выглядит в реальной среде: на ноутбуке — просторная сетка и 3D-постер, на смартфоне — крупный заголовок, читаемые метрики и кнопка на всю ширину.</div>
+          <div class="tags mt2"><span class="pill sm">1440 px</span><span class="pill sm">768 px</span><span class="pill sm">320 px</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card dark mt2" style="padding:2.8mm 3.2mm">
+    <div class="fl" style="justify-content:space-between;margin-bottom:2mm"><div class="kick" style="margin:0">План выступления · ровно 5 минут</div><span class="fs7">Говорить своими словами, не читать со слайдов</span></div>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:2.6mm">
+      <div><span class="pill sm acc">0:00–0:30</span><div class="fs8 b mt1">Титул и задача</div><div class="fs7">Кто заказчик, что за студия, цель редизайна — привести заявки через доверие и понятную цену.</div></div>
+      <div><span class="pill sm acc">0:30–1:30</span><div class="fs8 b mt1">Аудит «до»</div><div class="fs7">Скриншот старого сайта: 1 страница, 0 кейсов, 1 тариф, 2 ссылки, на мобильном нет меню.</div></div>
+      <div><span class="pill sm acc">1:30–3:00</span><div class="fs8 b mt1">Что изменили</div><div class="fs7">3 страницы и воронка; тёмная палитра и Unbounded; 3D-постер; калькулятор сметы; адаптив 768/320.</div></div>
+      <div><span class="pill sm acc">3:00–4:15</span><div class="fs8 b mt1">Аргументы и мокапы</div><div class="fs7">Цифры кейсов, 3 тарифа, смета за 30 секунд; мокапы ноутбука и смартфона, результаты QA.</div></div>
+      <div><span class="pill sm acc">4:15–5:00</span><div class="fs8 b mt1">Итог и ссылки</div><div class="fs7">Живое демо и код на GitHub Pages, что можно улучшить дальше (A/B тарифов, онлайн-заявка).</div></div>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>11</b> / 16</span></div>
+</section>
+
+<!-- ============ 12 · P2 E1 TZ ============ -->
+<section class="page p2">
+  <div class="ph"><span>Проект 2 · TypeForma</span><span><b>Задание 1</b> · Техническое задание и концепция</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 2 · Задание 1 · ТЗ</div>
+      <h2 class="t">TypeForma —<br><em>3D-типографика</em> как характер</h2>
+    </div>
+    <p class="lead">Экспериментальная шрифтовая студия. Слоган <b>«Type Reimagined in 3D»</b>: соединяем классическую типографику, цифровую скульптуру и свет. Пять страниц, интерактивная 3D-модель и 26 объёмных глифов в трёх материалах.</p>
+  </div>
+  <div class="row grow" style="gap:4mm">
+    <div class="col" style="flex:1.12;min-width:0">
+      <div>
+        <div class="sec-h">7 обязательных блоков главной — по порядку ТЗ</div>
+        <table class="tbl" style="font-size:9.2px">
+          <thead><tr><th style="width:6mm">№</th><th style="width:27mm">Блок</th><th>Как реализовано</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td><b>Хэдэр</b></td><td>Логотип TypeForma, меню Home / About / Fonts / 3D Type / Contact (якоря на блоки главной), переключатель светлой и тёмной темы, CTA «Try 3D», бургер на мобильном.</td></tr>
+            <tr><td class="n">2</td><td><b>Hero</b></td><td>Крупная 3D-буква A, заголовок «Type Reimagined in 3D», подзаголовок «Experimental font studio exploring the future of digital typography.», кнопка Explore → плавный скролл к блоку «О студии».</td></tr>
+            <tr><td class="n">3</td><td><b>О студии</b></td><td>2 абзаца философии, три ценности с иконками — Innovation · Craftsmanship · Digital Art, мини-галерея «скетч → вектор → 3D».</td></tr>
+            <tr><td class="n">4</td><td><b>Превью шрифтов</b></td><td>3 карточки: классический 2D (TF Grotesk), гибридный 2D + объём (TF Relief), полноценный 3D (TF Display 3D). Hover — увеличение сцены и кнопка Preview, ссылка «Посмотреть все стили» → fonts.html.</td></tr>
+            <tr><td class="n">5</td><td><b>3D-шрифт</b></td><td>Интерактивная модель с drag-вращением, переключатель Metal / Neon / Glass, название TF Display 3D, описание «Futuristic display font, 2025. Emissive depth, modular design», автор, год, лицензия, Download Demo (.glb), цена From $49.</td></tr>
+            <tr><td class="n">6</td><td><b>Как это работает</b></td><td>4 шага с иконками и подписями: Sketch → Vector → Volume → Render; появление блоков по скроллу (IntersectionObserver, scroll reveal).</td></tr>
+            <tr><td class="n">7</td><td><b>Футер</b></td><td>Логотип, e-mail hello@typeforma.studio, Telegram, Instagram / Behance / Dribbble, © 2025 TypeForma. All rights reserved.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card acc" style="padding:2.6mm 3mm">
+        <div class="fs7"><b class="b">Референс из ТЗ:</b> <span class="mono">inflatable-alphabet-vol2.wannathis.one</span> — объём, материал и интерактив. <b class="b">Шрифтовые студии:</b> Contrast Foundry, Shriftovik, Type.today, ParaType — каталог, тестер, редакционная типографика.</div>
+      </div>
+      <div class="card acc" style="padding:3.2mm 3.4mm">
+        <div class="sec-h" style="margin-bottom:2.2mm">Ключевая идея</div>
+        <div style="font:600 13.5px/1.3 'Unbounded',sans-serif;letter-spacing:-.02em;color:var(--cream);margin-bottom:2.2mm">«Буква — это объект: её можно вращать, освещать и менять материал».</div>
+        <div class="fs8">Отсюда вся система TypeForma: <b class="b">3D-алфавит A–Z</b> из 26 глифов, <b class="b">три материала</b> (Metal, Neon, Glass) и <b class="b">живой тестер</b> текста, который перекрашивает слово в выбранную текстуру. Тёмная сцена делает объём заметнее, а светлая тема показывает, что студия работает и с «бумажной» типографикой: каталог, спецификация и редакционные страницы остаются читаемыми в обоих режимах.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;min-width:0">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">project2-typeforma/index.html — Hero</span></div>
+        <div class="shot" style="height:62mm"><img src="pdf-assets/p2-index-hero.jpg" alt="TypeForma — главная"></div>
+      </div>
+      <div class="card">
+        <div class="sec-h">5 страниц сайта</div>
+        <table class="tbl tight" style="font-size:7.8px">
+          <tbody>
+            <tr><td class="n">01</td><td style="width:24mm"><b>Главная</b><br><span class="mono fs7" style="color:var(--dim)">index.html</span></td><td>7 блоков по ТЗ, тема light / dark, 3D-модель и превью шрифтов.</td></tr>
+            <tr><td class="n">02</td><td><b>О студии</b><br><span class="mono fs7" style="color:var(--dim)">about.html</span></td><td>Манифест, 3 принципа, «Behind the Design»: 4 этапа, статистика 2025 / 03 / 26 / 04.</td></tr>
+            <tr><td class="n">03</td><td><b>Шрифты</b><br><span class="mono fs7" style="color:var(--dim)">fonts.html</span></td><td>Живой тестер текста и 3D-предпросмотр + 6 гарнитур студии.</td></tr>
+            <tr><td class="n">04</td><td><b>3D Шрифты</b><br><span class="mono fs7" style="color:var(--dim)">type3d.html</span></td><td>Модель, 26 глифов в трёх текстурах, галерея материалов, спецификация, .glb.</td></tr>
+            <tr><td class="n">05</td><td><b>Контакты</b><br><span class="mono fs7" style="color:var(--dim)">contacts.html</span></td><td>Прямые контакты, соцсети и форма обращения с темой и демо-ответом.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="sec-h">Дополнительные требования ТЗ</div>
+        <div class="tags">
+          <span class="pill sm">3 стилистики: металл / неон / стекло</span><span class="pill sm">3D-алфавит A–Z</span><span class="pill sm">галерея ракурсов и текстур</span><span class="pill sm">автор · год · лицензия · техпараметры</span><span class="pill sm">Behind the Design</span><span class="pill sm">12-колоночная сетка</span><span class="pill sm">отступы 80 / 60 px</span><span class="pill sm">геометрический sans + mono</span><span class="pill sm">scroll reveal</span><span class="pill sm">hover-подсветка</span><span class="pill sm">мобильная версия</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>12</b> / 16</span></div>
+</section>
+
+<!-- ============ 13 · P2 E2 CONCEPT + PROTOTYPE ============ -->
+<section class="page p2">
+  <div class="ph"><span>Проект 2 · TypeForma</span><span><b>Задание 1</b> · Концепция букв и прототип</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 2 · Задание 1 · Концепция и прототип</div>
+      <h2 class="t">Три материала, <em>один алфавит</em><br>и прототип из 7 блоков</h2>
+    </div>
+    <p class="lead">Буква TF Display 3D проектируется как объект: у неё есть передний план, толщина и материал. В браузере объём собран на <b>CSS 3D-экструзии</b> из 18–22 слоёв — без внешних библиотек, с drag-вращением и переключением текстуры.</p>
+  </div>
+  <div class="row grow" style="gap:4mm">
+    <div class="col" style="flex:1.27;min-width:0">
+      <div>
+        <div class="sec-h">3 стилистики 3D-букв</div>
+        <div class="three" style="gap:2.8mm">
+          <div>
+            <div class="browser"><div class="shot" style="height:40mm"><img src="pdf-assets/p2-tex-metal.jpg" alt="Металл"></div></div>
+            <div class="cap"><b>Metal.</b> Холодный хром, блики и тёмная сталь: индустриальный характер. 20 слоёв, градиент от белого к #8D9AA9.</div>
+          </div>
+          <div>
+            <div class="browser"><div class="shot" style="height:40mm"><img src="pdf-assets/p2-tex-neon.jpg" alt="Неон"></div></div>
+            <div class="cap"><b>Neon.</b> Светящийся контур #5FF3FF, мягкое свечение и ночная сцена: для digital-витрин и постеров.</div>
+          </div>
+          <div>
+            <div class="browser"><div class="shot" style="height:40mm"><img src="pdf-assets/p2-tex-glass.jpg" alt="Стекло"></div></div>
+            <div class="cap"><b>Glass.</b> Прозрачный акрил: полупрозрачная заливка, обводка 2 px и голубое свечение.</div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="gap:2.8mm;align-items:flex-start">
+        <div style="width:66mm;flex:none">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">26 глифов A–Z × 3 текстуры</span></div>
+            <div class="shot" style="height:46mm"><img src="pdf-assets/p2-type3d-alpha.jpg" alt="3D-алфавит"></div>
+          </div>
+          <div class="cap"><b>3D-алфавит.</b> 26 плиток; клик по глифу подставляет его в модель, текстура переключается кнопками Metal / Neon / Glass.</div>
+        </div>
+        <div class="grow" style="min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">#about — философия и мини-галерея «скетч → вектор → 3D»</span></div>
+            <div class="shot" style="height:56mm"><img src="pdf-assets/p2-index-about.jpg" alt="О студии и мини-галерея"></div>
+          </div>
+          <div class="cap"><b>Путь буквы:</b> карандашный скетч → векторные кривые с узлами → 3D-рендер. Три кадра мини-галереи показывают процесс.</div>
+        </div>
+      </div>
+      <div class="card acc" style="padding:2.6mm 3mm">
+        <div class="sec-h" style="margin-bottom:1.8mm">Как собран объём без WebGL</div>
+        <div class="row" style="gap:4mm">
+          <div class="fs7" style="flex:1"><b class="b">18–22 слоя.</b> Буква собрана из плоских слоёв <span class="mono">.l3d</span> с разным <span class="mono">translateZ</span> внутри сцены с <span class="mono">transform-style: preserve-3d</span> и перспективой. Первый слой — лицевая грань с градиентом или заливкой, остальные — толщина и тень; при повороте слои расходятся, и буква читается как объёмная.</div>
+          <div class="fs7" style="flex:1"><b class="b">Материал — CSS-переменные.</b> Metal, Neon и Glass переключают один атрибут <span class="mono">data-tex</span>: меняются градиент, обводка и свечение. Вращение — Pointer Events и <span class="mono">setPointerCapture</span>: drag по сцене меняет <span class="mono">transform: rotateX / rotateY</span>, поэтому модель крутится и мышью, и пальцем.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;min-width:0">
+      <div>
+        <div class="sec-h">Прототип главной · 7 блоков</div>
+        <div class="wf big" style="min-height:116mm">
+          <div class="wf-bar"><span class="wf-dots"><i></i><i></i><i></i></span><span>TypeForma · index.html · 12 колонок</span><span>✓</span></div>
+          <div class="wf-body" style="gap:1.5mm">
+            <div class="wf-box" style="height:8mm">01 HEADER · ЛОГО · HOME ABOUT FONTS 3D TYPE CONTACT · ТЕМА</div>
+            <div class="wf-row" style="grid-template-columns:1.15fr 1fr"><div class="wf-box solid" style="height:25mm">02 HERO · H1 «TYPE REIMAGINED IN 3D» · EXPLORE ↓</div><div class="wf-box fill" style="height:25mm">3D-БУКВА A</div></div>
+            <div class="wf-box" style="height:12mm">03 ABOUT · ФИЛОСОФИЯ · INNOVATION / CRAFTSMANSHIP / DIGITAL ART · СКЕТЧ → ВЕКТОР → 3D</div>
+            <div class="wf-box" style="height:11mm">04 FONTS · 3 КАРТОЧКИ: 2D · ГИБРИД · 3D · HOVER PREVIEW</div>
+            <div class="wf-row" style="grid-template-columns:1.2fr 1fr"><div class="wf-box solid" style="height:21mm">05 3D TYPE · DRAG-МОДЕЛЬ · METAL / NEON / GLASS</div><div class="wf-box" style="height:21mm">ОПИСАНИЕ · FROM $49 · DOWNLOAD .GLB</div></div>
+            <div class="wf-box" style="height:10mm">06 HOW IT WORKS · 4 ШАГА · SCROLL REVEAL</div>
+            <div class="wf-box" style="height:7mm">07 FOOTER · EMAIL · INSTAGRAM / BEHANCE / DRIBBBLE · © 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="two" style="gap:2.8mm">
+        <div class="card">
+          <div class="sec-h" style="margin-bottom:1.6mm">Сетка и шрифты</div>
+          <div class="fs7"><b class="b">12 колонок</b>, контейнер 1440 px, отступы <b class="b">80 px</b> между секциями и <b class="b">60 px</b> по бокам. Шрифты: <b class="b">Space Grotesk</b> (геометрический sans) + <b class="b">JetBrains Mono</b> (подписи и метки) + Unbounded для 3D-букв.</div>
+        </div>
+        <div class="card">
+          <div class="sec-h" style="margin-bottom:1.6mm">Палитра</div>
+          <div class="row" style="gap:1.4mm">
+            <div class="swatch" style="flex:1;height:9mm;padding:1mm 1.2mm;background:#07080B;color:#F2F5F8"><b style="font-size:5.6px">#07080B</b></div>
+            <div class="swatch" style="flex:1;height:9mm;padding:1mm 1.2mm;background:#F2F5F8;color:#07080B"><b style="font-size:5.6px">#F2F5F8</b></div>
+            <div class="swatch" style="flex:1;height:9mm;padding:1mm 1.2mm;background:#5FF3FF;color:#03181D"><b style="font-size:5.6px">#5FF3FF</b></div>
+          </div>
+          <div class="fs7 mt1">Тёмная тема по умолчанию, светлая — по кнопке; выбор сохраняется в <span class="mono">localStorage</span>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>13</b> / 16</span></div>
+</section>
+
+<!-- ============ 14 · P2 E2 READY HOME ============ -->
+<section class="page p2">
+  <div class="ph"><span>Проект 2 · TypeForma</span><span><b>Задание 2</b> · Готовый дизайн · Главная</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 2 · Задание 2 · Готовый дизайн</div>
+      <h2 class="t">Главная TypeForma:<br><em>свет, материал, движение</em></h2>
+    </div>
+    <p class="lead">Главная собирает 7 блоков ТЗ в один сценарий: 3D-буква в hero → философия и путь буквы → три подхода к шрифтам → интерактивная модель → 4 шага производства. Тёмная тема основная, светлая включается кнопкой и запоминается в <span class="mono">localStorage</span>.</p>
+  </div>
+  <div class="row grow" style="gap:3.6mm;align-items:flex-start">
+    <div class="col" style="flex:1.52;min-width:0;gap:2.4mm">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">alexeyvozya.github.io/web-design-kt/project2-typeforma/index.html</span></div>
+        <div class="shot" style="height:50mm"><img src="pdf-assets/p2-index-hero.jpg" alt="TypeForma — первый экран главной"></div>
+      </div>
+      <div class="row" style="gap:2.6mm">
+        <div style="flex:1;min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">04 · Fonts — превью шрифтов</span></div>
+            <div class="shot" style="height:33mm"><img src="pdf-assets/p2-index-fonts.jpg" alt="Превью шрифтов"></div>
+          </div>
+          <div class="cap"><b>04 · Шрифты:</b> 3 карточки — 2D, гибрид, 3D; hover → Preview.</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><span class="url">05 · 3D Type — модель и карточка шрифта</span></div>
+            <div class="shot" style="height:33mm"><img src="pdf-assets/p2-index-type3d.jpg" alt="Блок 3D-шрифта"></div>
+          </div>
+          <div class="cap"><b>05 · 3D-шрифт:</b> drag-модель, Metal / Neon / Glass, .glb, From $49.</div>
+        </div>
+      </div>
+      <div class="row" style="gap:2.6mm">
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="shot" style="height:23mm"><img src="pdf-assets/p2-index-about.jpg" alt="Блок о студии"></div></div>
+          <div class="cap"><b>03 · О студии:</b> философия и «скетч → вектор → 3D».</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="shot" style="height:23mm"><img src="pdf-assets/p2-index-how.jpg" alt="Как это работает"></div></div>
+          <div class="cap"><b>06 · Как это работает:</b> 4 шага, scroll reveal.</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="browser"><div class="shot" style="height:23mm"><img src="pdf-assets/p2-index-light.jpg" alt="Светлая тема главной"></div></div>
+          <div class="cap"><b>Светлая тема:</b> тот же hero и контраст.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;min-width:0;gap:2.4mm">
+      <div class="row" style="gap:3mm;align-items:flex-end">
+        <div style="width:28mm;flex:none">
+          <div class="phone">
+            <div class="pshot" style="height:66mm"><img src="pdf-assets/p2-m-index-hero.jpg" alt="TypeForma на 320 px — hero"></div>
+          </div>
+          <div class="cap center"><b>320 px · Главная</b></div>
+        </div>
+        <div style="width:34mm;flex:none">
+          <div class="phone">
+            <div class="pshot" style="height:52mm"><img src="pdf-assets/p2-m-viewer.jpg" alt="3D-модель на 320 px"></div>
+          </div>
+          <div class="cap center"><b>320 px · 3D-модель</b></div>
+        </div>
+        <div class="card grow" style="min-width:0;padding:2.6mm 2.8mm">
+          <div class="kick" style="margin-bottom:1.6mm;font-size:6.4px">7 блоков ТЗ</div>
+          <ul class="ul tight" style="font-size:7.6px">
+            <li><b>Hero:</b> 3D-буква A и H1 «Type Reimagined in 3D».</li>
+            <li><b>Тема:</b> light / dark, выбор в <span class="mono">localStorage</span>.</li>
+            <li><b>3D-модель:</b> вращение мышью и пальцем.</li>
+            <li><b>Scroll reveal</b> и hover-подсветка карточек.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">768 px · планшет · index.html</span></div>
+        <div class="shot" style="height:44mm"><img src="pdf-assets/p2-t-index-top.jpg" alt="TypeForma на 768 px"></div>
+      </div>
+      <div class="cap"><b>768 px.</b> Двухколоночные сетки и бургер-меню: меню из 5 пунктов и кнопка темы уезжают в выпадающую панель.</div>
+    </div>
+  </div>
+  <div class="grid mt2" style="grid-template-columns:repeat(5,1fr);gap:2.6mm">
+    <div class="card dark" style="padding:2.4mm 2.8mm"><div class="kick" style="margin-bottom:1.4mm;font-size:6.4px">01 · 3D-буква</div><div class="fs7">CSS-экструзия из 20 слоёв: перспектива, блик и мягкая тень. Без WebGL и внешних библиотек.</div></div>
+    <div class="card dark" style="padding:2.4mm 2.8mm"><div class="kick" style="margin-bottom:1.4mm;font-size:6.4px">02 · Drag-вращение</div><div class="fs7">Pointer Events и <span class="mono">setPointerCapture</span>: модель крутится мышью и пальцем, transform меняется.</div></div>
+    <div class="card dark" style="padding:2.4mm 2.8mm"><div class="kick" style="margin-bottom:1.4mm;font-size:6.4px">03 · 3 материала</div><div class="fs7">Metal — хром, Neon — контур #5FF3FF, Glass — прозрачный акрил. Переключаются в модели и галерее.</div></div>
+    <div class="card dark" style="padding:2.4mm 2.8mm"><div class="kick" style="margin-bottom:1.4mm;font-size:6.4px">04 · Светлая тема</div><div class="fs7">Кнопка в шапке переключает <span class="mono">data-theme</span>; выбор сохраняется в <span class="mono">tf-theme</span> между страницами.</div></div>
+    <div class="card dark" style="padding:2.4mm 2.8mm"><div class="kick" style="margin-bottom:1.4mm;font-size:6.4px">05 · Живые детали</div><div class="fs7">26 плиток A–Z подставляют букву в модель, тестер шрифта, форма контактов с ответом, счётчики.</div></div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>14</b> / 16</span></div>
+</section>
+
+<!-- ============ 15 · P2 E2 INNER PAGES + ADAPTIVE ============ -->
+<section class="page p2">
+  <div class="ph"><span>Проект 2 · TypeForma</span><span><b>Задание 2</b> · Готовый дизайн · Внутренние страницы и адаптив</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Проект 2 · Задание 2 · Внутренние страницы</div>
+      <h2 class="t" style="font-size:20.5px">Внутренние страницы <em>и адаптив</em></h2>
+    </div>
+    <p class="lead">Четыре внутренние страницы продолжают язык главной: 12-колоночная сетка, моноширинные метки, 3D-объём. Ниже — реальные скриншоты 1440 px, планшета 768 и мобильной версии 320 px.</p>
+  </div>
+  <div class="four" style="gap:3.2mm;align-items:start">
+    <div>
+      <div class="fl" style="justify-content:space-between;margin-bottom:1.4mm"><span class="kick" style="margin:0;font-size:6.4px">02 · about.html</span><span class="mono fs7" style="color:var(--cyan)">о студии</span></div>
+      <div class="browser">
+        <div class="shot" style="height:22mm"><img src="pdf-assets/p2-about-hero.jpg" alt="О студии — hero"></div>
+        <div class="shot" style="height:22mm"><img src="pdf-assets/p2-about-manifesto.jpg" alt="О студии — манифест"></div>
+      </div>
+      <div class="cap"><b>Манифест и статистика:</b> 2025 — год основания, 03 релиза, 26 глифов, 04 этапа. Три принципа: Innovation · Craftsmanship · Digital Art.</div>
+    </div>
+    <div>
+      <div class="fl" style="justify-content:space-between;margin-bottom:1.4mm"><span class="kick" style="margin:0;font-size:6.4px">03 · fonts.html</span><span class="mono fs7" style="color:var(--cyan)">каталог и тестер</span></div>
+      <div class="browser">
+        <div class="shot" style="height:14.5mm"><img src="pdf-assets/p2-fonts-tester.jpg" alt="Живой тестер шрифта"></div>
+        <div class="shot" style="height:52mm"><img src="pdf-assets/p2-fonts-grid.jpg" alt="Сетка из шести гарнитур"></div>
+      </div>
+      <div class="cap"><b>6 гарнитур:</b> TF Grotesk, TF Mono, TF Relief, TF Stencil, TF Display 3D, TF Liquid 3D. Тестер перекрашивает слово в Metal / Neon / Glass.</div>
+    </div>
+    <div>
+      <div class="fl" style="justify-content:space-between;margin-bottom:1.4mm"><span class="kick" style="margin:0;font-size:6.4px">04 · type3d.html</span><span class="mono fs7" style="color:var(--cyan)">3D-шрифт</span></div>
+      <div class="browser">
+        <div class="shot" style="height:30mm"><img src="pdf-assets/p2-type3d-main.jpg" alt="3D-страница — модель и спецификация"></div>
+        <div class="shot" style="height:46mm"><img src="pdf-assets/p2-type3d-alpha.jpg" alt="3D-алфавит из 26 глифов"></div>
+      </div>
+      <div class="cap"><b>26 глифов A–Z</b> × 3 текстуры, галерея ракурсов, спецификация (Unbounded, 26 глифов, GLB / OBJ, Demo) и скачивание <span class="mono">typeforma-display-demo.glb</span> (2 900 байт, 72 вершины).</div>
+    </div>
+    <div>
+      <div class="fl" style="justify-content:space-between;margin-bottom:1.4mm"><span class="kick" style="margin:0;font-size:6.4px">05 · contacts.html</span><span class="mono fs7" style="color:var(--cyan)">контакты</span></div>
+      <div class="browser">
+        <div class="shot" style="height:24mm"><img src="pdf-assets/p2-contacts-grid.jpg" alt="Контакты — контактные данные и форма"></div>
+        <div class="shot" style="height:14mm"><img src="pdf-assets/p2-index-footer.jpg" alt="Футер сайта"></div>
+      </div>
+      <div class="cap"><b>Контакты и форма:</b> hello@typeforma.studio, Telegram, соцсети; поля «Имя», «E-mail», «Тема», «Сообщение» → подтверждение отправки.</div>
+    </div>
+  </div>
+  <div class="row mt2" style="gap:3.2mm;align-items:flex-start">
+    <div style="width:24mm;flex:none">
+      <div class="phone">
+        <div class="pshot" style="height:55mm"><img src="pdf-assets/p2-m-index-hero.jpg" alt="Мобильная главная 320 px"></div>
+      </div>
+      <div class="cap center"><b>320 · Главная</b></div>
+    </div>
+    <div style="width:24mm;flex:none">
+      <div class="phone">
+        <div class="pshot" style="height:55mm"><img src="pdf-assets/p2-m-alphabet.jpg" alt="Мобильный 3D-алфавит 320 px"></div>
+      </div>
+      <div class="cap center"><b>320 · Алфавит</b></div>
+    </div>
+    <div style="width:86.5mm;flex:none">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="url">768 px · type3d.html — интерактивная модель</span></div>
+        <div class="shot" style="height:60mm"><img src="pdf-assets/p2-t-viewer.jpg" alt="Планшет 768 px — 3D-модель"></div>
+      </div>
+      <div class="cap"><b>768 px.</b> Модель занимает всю ширину контейнера, кнопки текстур — под ней; drag работает и на сенсорном экране.</div>
+    </div>
+    <div class="card grow" style="min-width:0;padding:2.6mm 3mm">
+      <div class="sec-h" style="margin-bottom:1.8mm">QA: 5 страниц × 3 ширины</div>
+      <table class="tbl tight" style="font-size:7.8px">
+        <thead><tr><th>Ширина</th><th>Страниц</th><th>Скролл</th><th>JS</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr><td><b>1440 px</b></td><td>5</td><td>0 px</td><td>0</td><td><b class="acc">✓</b></td></tr>
+          <tr><td><b>768 px</b></td><td>5</td><td>0 px</td><td>0</td><td><b class="acc">✓</b></td></tr>
+          <tr><td><b>320 px</b></td><td>5</td><td>0 px</td><td>0</td><td><b class="acc">✓</b></td></tr>
+          <tr><td colspan="2"><b>15 проверок</b></td><td colspan="3">overflow 0 · ошибок 0</td></tr>
+        </tbody>
+      </table>
+      <div class="hr" style="margin:2mm 0 1.6mm"></div>
+      <ul class="ul tight" style="font-size:7.6px">
+        <li><b>Drag:</b> pointer down → move → up меняет <span class="mono">transform</span> буквы.</li>
+        <li><b>26 плиток:</b> клик по B → в модели «GLYPH B / 26».</li>
+        <li><b>Текстуры:</b> Neon и Glass переключаются без перезагрузки.</li>
+        <li><b>Тема light:</b> фон #EFF2F5, акцент #0094B0, текст читаем.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>15</b> / 16</span></div>
+</section>
+
+<!-- ============ 16 · SUMMARY ============ -->
+<section class="page">
+  <div class="ph"><span>Web-design · итоговая КТ</span><span><b>Итоги</b> · ссылки и состав сдачи</span></div>
+  <div class="hd">
+    <div>
+      <div class="kick">Итоги · 18.12.2026</div>
+      <h2 class="t">Девять этапов —<br><em>два готовых проекта</em></h2>
+    </div>
+    <p class="lead">Оба проекта свёрстаны на чистом HTML / CSS / JS, проверены на <b>1440 / 768 / 320 px</b> и опубликованы на GitHub Pages. Портфолио, PDF и архив исходников приложены к ответу в LXP.</p>
+  </div>
+  <div class="row" style="gap:4mm;align-items:stretch">
+    <div class="col" style="flex:1.06;min-width:0;gap:3mm">
+      <div class="card acc" style="padding:3.2mm 3.8mm">
+        <div class="sec-h" style="margin-bottom:2mm">Живое демо и код</div>
+        <div style="font:700 15.5px/1.12 'Unbounded',sans-serif;letter-spacing:-.03em;color:var(--cream)">alexeyvozya.github.io/<br>web-design-kt</div>
+        <div class="mt2" style="display:flex;flex-direction:column;gap:1.6mm">
+          <div class="fs8"><span class="pill sm acc" style="margin-right:1.6mm">Проект 1</span><span class="mono" style="font-size:7.5px;color:#FF8A5C">/project1-redesign/index.html</span> <span class="fs7">— «Кадр в меню», 3 страницы</span></div>
+          <div class="fs8"><span class="pill sm" style="margin-right:1.6mm;border-color:#5FF3FF;color:#5FF3FF">Проект 2</span><span class="mono" style="font-size:7.5px;color:#8FEFFF">/project2-typeforma/index.html</span> <span class="fs7">— TypeForma, 5 страниц</span></div>
+        </div>
+        <div class="hr" style="margin:2.2mm 0 1.8mm"></div>
+        <div class="row" style="gap:3mm">
+          <div class="fs7" style="flex:1"><b class="b">Репозиторий:</b><br><span class="mono" style="font-size:7.4px;color:var(--text)">github.com/AlexeyVozya/web-design-kt</span></div>
+          <div class="fs7" style="flex:1"><b class="b">Архив исходников:</b><br><span class="mono" style="font-size:7.4px;color:var(--text)">Web-design_исходники_и_ссылки.zip</span></div>
+        </div>
+      </div>
+      <div class="four" style="gap:2.6mm">
+        <div class="card" style="padding:2.8mm 3mm"><div class="num" style="font-size:21px">8</div><div class="kpi-l" style="font-size:8px">HTML-страниц: 3 + 5</div></div>
+        <div class="card" style="padding:2.8mm 3mm"><div class="num" style="font-size:21px">46</div><div class="kpi-l" style="font-size:8px">JPEG-ассетов для PDF</div></div>
+        <div class="card" style="padding:2.8mm 3mm"><div class="num" style="font-size:21px">26</div><div class="kpi-l" style="font-size:8px">PNG-скриншотов в shots/</div></div>
+        <div class="card" style="padding:2.8mm 3mm"><div class="num" style="font-size:21px">0</div><div class="kpi-l" style="font-size:8px">ошибок JS и px скролла</div></div>
+      </div>
+      <div class="card">
+        <div class="sec-h">Что в архиве · Web-design_исходники_и_ссылки.zip</div>
+        <table class="tbl mid" style="font-size:8.2px">
+          <tbody>
+            <tr><td style="width:45mm"><b class="mono" style="font-size:7.9px">project1-redesign/</b></td><td>5 файлов · 84 КБ: <span class="mono">index.html, works.html, prices.html, styles.css, script.js</span></td></tr>
+            <tr><td><b class="mono" style="font-size:7.9px">project2-typeforma/</b></td><td>8 файлов · 113 КБ: 5 HTML-страниц, <span class="mono">styles.css, script.js, assets/typeforma-display-demo.glb</span> (2 900 байт)</td></tr>
+            <tr><td><b class="mono" style="font-size:7.9px">portfolio.html + pdf-assets/</b></td><td>исходник портфолио (16 страниц A4 landscape) и 46 JPEG-ассетов для печати</td></tr>
+            <tr><td><b class="mono" style="font-size:7.9px">Web-design — итоговая КТ.pdf</b></td><td>портфолио в PDF: 16 страниц A4, 297 × 210 мм</td></tr>
+            <tr><td><b class="mono" style="font-size:7.9px">shots/</b></td><td>26 PNG: 2 «до редизайна» + 8 страниц × 3 ширины (1440 / 768 / 320)</td></tr>
+            <tr><td><b class="mono" style="font-size:7.9px">README.txt</b></td><td>ссылки на демо и репозиторий, состав архива</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col" style="flex:1;min-width:0;gap:3mm">
+      <div class="card">
+        <div class="sec-h">Соответствие критериям · 9 из 9 этапов</div>
+        <table class="tbl mid" style="font-size:8.3px">
+          <thead><tr><th style="width:27mm">Этап</th><th>Чем подтверждён</th><th style="width:10mm">Стр.</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 · Анализ</b></td><td>аудит исходного сайта: 7 проблем и 3 цели; 20 референсов в 4 группах</td><td class="mono">3–4</td></tr>
+            <tr><td><b>2 · Структура</b></td><td>карта из 3 страниц, 14 блоков, воронка «узнал → поверил → посчитал → бриф»</td><td class="mono">5</td></tr>
+            <tr><td><b>3 · Прототипы</b></td><td>wireframes Главной, Работ, Цен и мобильной версии 320 px</td><td class="mono">6</td></tr>
+            <tr><td><b>4 · Визуал</b></td><td>палитра из 4 токенов, 3 шрифта, 3D-постер, стикеры, бегущая строка</td><td class="mono">7</td></tr>
+            <tr><td><b>5 · Адаптив</b></td><td>768 и 320 px: 0 px горизонтального скролла, бургер, рабочий калькулятор</td><td class="mono">8</td></tr>
+            <tr><td><b>6 · Дизайн П1</b></td><td>3 страницы: 6 кейсов и фильтр, 3 тарифа, калькулятор (86 400 → 99 360 ₽), 5 FAQ, бриф</td><td class="mono">9–10</td></tr>
+            <tr><td><b>7 · Защита</b></td><td>«до / после», 3 аргумента с цифрами, мокапы, план выступления на 5 минут</td><td class="mono">11</td></tr>
+            <tr><td><b>8 · ТЗ и концепция П2</b></td><td>7 блоков главной, 5 страниц, 3 текстуры, 26 глифов, прототип и .glb</td><td class="mono">12–13</td></tr>
+            <tr><td><b>9 · Дизайн П2</b></td><td>5 страниц в десктопе, планшете и на 320 px; drag, тестер, light / dark, форма</td><td class="mono">14–15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two" style="gap:3mm">
+        <div class="card" style="padding:3.2mm 3.6mm">
+          <div class="sec-h" style="margin-bottom:1.8mm">Проверено</div>
+          <ul class="ul tight">
+            <li><b>24 замера</b> вёрстки: 8 страниц × 3 ширины.</li>
+            <li><b>0 ошибок JS</b> и <b>0 px</b> горизонтального скролла.</li>
+            <li><b>Калькулятор:</b> 1 → 32 000 ₽, 3 → 86 400 ₽, 6 → 162 000 ₽, 3 + сеть → 99 360 ₽.</li>
+            <li><b>3D:</b> drag меняет transform, 3 текстуры, 26 плиток A–Z, .glb 2 900 байт.</li>
+            <li><b>PDF:</b> 16 страниц 297 × 210 мм, 46 JPEG и 3 гарнитуры загружены.</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:3.2mm 3.6mm">
+          <div class="sec-h" style="margin-bottom:1.8mm">Куда развивать</div>
+          <ul class="ul tight">
+            <li><b>Проект 1:</b> A/B-тест тарифов, онлайн-оплата и реальная отправка брифа.</li>
+            <li><b>Проект 2:</b> WebGL-рендер модели, загрузка своего .glb, CMS для каталога шрифтов.</li>
+            <li><b>Портфолио:</b> добавить видео-превью кейсов вместо статичных карточек.</li>
+            <li><b>Дальше:</b> объединить оба проекта в одну студию-портфолио с общим меню.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mt2" style="padding:3mm 3.4mm">
+    <div class="sec-h" style="margin-bottom:2mm">Чему научил проект</div>
+    <div class="three" style="gap:4mm">
+      <div class="fs7"><b class="b">Исследование → структура.</b> Аудит исходного сайта, 20 референсов, карта из 3 страниц и 14 блоков, wireframes до визуала: сначала воронка «узнал → поверил → посчитал → бриф», потом картинка.</div>
+      <div class="fs7"><b class="b">Дизайн-система и адаптив.</b> Токены палитры и три гарнитуры, ритм тёмных и светлых секций, брейкпоинты 1180 / 980 / 640 / 380 px и проверка трёх ширин без горизонтального скролла.</div>
+      <div class="fs7"><b class="b">Интерактив без библиотек.</b> Калькулятор сметы, фильтр кейсов, бургер-меню, светлая тема в localStorage, drag-вращение и объёмные CSS-буквы на чистом JS и CSS.</div>
+    </div>
+  </div>
+  <div class="card acc mt2" style="padding:3mm 3.6mm;display:flex;align-items:center;gap:6mm">
+    <div style="flex:0 0 auto">
+      <div class="kick" style="margin-bottom:1.6mm">Готово к защите</div>
+      <div style="font:700 15px/1.15 'Unbounded',sans-serif;letter-spacing:-.03em;color:var(--cream)">9 из 9 этапов · 2 проекта · 8 страниц · 0 ошибок</div>
+    </div>
+    <div class="fs7" style="flex:1;min-width:0;border-left:1px solid var(--line2);padding-left:6mm;font-size:7.7px">Портфолио в PDF (16 страниц A4, 297 × 210 мм) и его исходник <span class="mono">portfolio.html</span> лежат в архиве вместе с кейсами, скриншотами и <span class="mono">README.txt</span>. Живые демо — на GitHub Pages: <span class="mono" style="color:var(--acc)">alexeyvozya.github.io/web-design-kt/project1-redesign/</span> и <span class="mono" style="color:var(--acc)">/project2-typeforma/</span>; исходники — в репозитории <span class="mono" style="color:var(--acc)">github.com/AlexeyVozya/web-design-kt</span>. Ответ с PDF, ZIP и ссылками загружен в LXP 18.12.2026.</div>
+  </div>
+  <div class="pf"><span>Борц Алексей · 3ЭД1.24</span><span>Web-design · итоговая КТ</span><span><b>16</b> / 16</span></div>
+</section>
+</body>
+</html>

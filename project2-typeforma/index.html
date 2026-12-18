@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeForma — экспериментальная шрифтовая студия и 3D-шрифт</title>
+<meta name="description" content="TypeForma — экспериментальная шрифтовая студия: шрифты, выходящие за пределы экрана. Интерактивный 3D-шрифт TF Display в текстурах металл, неон и стекло.">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="TypeForma — главная">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19L12 5l8 14" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.2 13.5h7.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 5v8" stroke="currentColor" stroke-width="1.3" opacity=".45"/></svg></span>
+      <span>TYPEFORMA<small>3D FONT STUDIO</small></span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#fonts">Fonts</a>
+      <a href="#type3d">3D Type</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="theme-btn" type="button" aria-label="Включить светлую тему" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 119.5 4 6.7 6.7 0 0020 14.5z"/></svg>
+      </button>
+      <a class="head-cta" href="#type3d">Try 3D <span>↗</span></a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 2. HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-tag"><i></i> Экспериментальная шрифтовая студия · 2025</div>
+      <h1><span>Type</span><span>Reimagined</span><span>in <em>3D</em></span></h1>
+      <p class="hero-sub">Experimental font studio exploring the future of digital typography.</p>
+      <div class="hero-actions">
+        <a class="tbtn pri" href="#about">Explore <span>↓</span></a>
+        <a class="tbtn" href="type3d.html">Смотреть 3D-шрифт <span>↗</span></a>
+      </div>
+      <div class="hero-meta">
+        <div><b>26</b><span>глифов в наборе</span></div>
+        <div><b>03</b><span>текстуры 3D</span></div>
+        <div><b>2025</b><span>год релиза</span></div>
+      </div>
+    </div>
+    <div class="hero-vis" aria-hidden="true">
+      <div class="hero-ring r2"></div>
+      <div class="hero-ring r1"></div>
+      <div class="l3d-wrap hero-float"><span class="l3d hero-glyph" data-text="A" data-tex="metal" data-layers="22"></span></div>
+      <div class="hero-chip c1"><i></i> TF Display 3D</div>
+      <div class="hero-chip c2"><i></i> Metal texture · 2025</div>
+      <div class="hero-drag-hint">Интерактивная модель — ниже ↓</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><b>Type Reimagined in 3D</b></span><span>TF Display 3D</span><span>Metal · Neon · Glass</span><span>26 Glyphs</span><span>From $49</span>
+    <span><b>Type Reimagined in 3D</b></span><span>TF Display 3D</span><span>Metal · Neon · Glass</span><span>26 Glyphs</span><span>From $49</span>
+  </div>
+</div>
+
+<!-- ============ 3. ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div>
+        <div class="kicker">01 / About the studio</div>
+        <h2 class="title">Шрифты, которые<br><em>выходят за пределы</em><br>экрана</h2>
+      </div>
+      <p class="lead">TypeForma — экспериментальная шрифтовая студия. Мы создаём шрифты, которые выходят за пределы экрана: соединяем классическую типографику, цифровую скульптуру и свет.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p><b>Наша философия:</b> буква — это не только знак, но и объект. Мы проектируем форму, объём, материал и поведение глифа в цифровой среде.</p>
+        <p>Каждый шрифт проходит путь от карандашного скетча до векторного контура и 3D-рендера. В коллекции — классические наборные гарнитуры, гибридные и полноценные объёмные шрифты для постеров, упаковки и интерфейсов.</p>
+        <a class="link-arr" href="about.html" style="margin-top:22px">О студии подробнее <span>→</span></a>
+      </div>
+      <div class="vals reveal">
+        <div class="val">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></span>
+          <h3>Innovation</h3>
+          <p>Ищем новые формы и материалы для привычных букв.</p>
+        </div>
+        <div class="val">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>
+          <h3>Craftsmanship</h3>
+          <p>Ручная прорисовка, чистые кривые и выверенные кернинги.</p>
+        </div>
+        <div class="val">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1.2L20 7.3a2.1 2.1 0 00-3-3L5.5 15.8 4 20z"/><path d="M14.5 6.8l3 3"/></svg></span>
+          <h3>Digital Art</h3>
+          <p>3D-рендер, шейдеры и интерактив как часть типографики.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-gallery reveal">
+      <div class="mg-item">
+        <div class="mg-vis">
+          <svg viewBox="0 0 120 140" aria-hidden="true">
+            <path class="sketch-dash" d="M10 130H110M60 8V132M6 74H114"/>
+            <path class="sketch-line" d="M28 124L60 24l32 100M42 92h36"/>
+            <path class="sketch-line" style="opacity:.45" d="M25 126L60 21l35 105"/>
+            <path class="sketch-dash" style="stroke:var(--muted)" d="M40 92h82M60 24l14 44"/>
+          </svg>
+        </div>
+        <div class="cap"><b>01 — Sketch</b><span>эскиз</span></div>
+      </div>
+      <div class="mg-item">
+        <div class="mg-vis">
+          <svg viewBox="0 0 120 140" aria-hidden="true">
+            <path class="vec-path" d="M22 128L60 12l38 116H22zM40 88h40"/>
+            <path class="vec-line" d="M22 128L60 12l38 116M40 88h40"/>
+            <rect class="vec-node" x="15" y="121" width="14" height="14" rx="2"/><rect class="vec-node" x="53" y="5" width="14" height="14" rx="2"/>
+            <rect class="vec-node" x="91" y="121" width="14" height="14" rx="2"/><rect class="vec-node" x="33" y="81" width="14" height="14" rx="2"/>
+            <rect class="vec-node" x="73" y="81" width="14" height="14" rx="2"/>
+          </svg>
+        </div>
+        <div class="cap"><b>02 — Vector</b><span>вектор</span></div>
+      </div>
+      <div class="mg-item">
+        <div class="mg-vis">
+          <span class="l3d" data-text="A" data-tex="neon" data-layers="14" style="font-size:96px;--step:1.7px"></span>
+        </div>
+        <div class="cap"><b>03 — 3D Render</b><span>объём</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. FONT SHOWCASE ============ -->
+<section class="section alt" id="fonts">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div>
+        <div class="kicker">02 / Font Showcase</div>
+        <h2 class="title">Три подхода<br><em>к одной букве</em></h2>
+      </div>
+      <p class="lead">От классической наборной гарнитуры до полноценного 3D-шрифта. Наведите курсор на карточку — она увеличится, а кнопка Preview появится.</p>
+    </div>
+
+    <div class="font-cards">
+      <article class="font-card reveal">
+        <div class="fc-head"><span>01 / Classic 2D</span><b>Variable</b></div>
+        <div class="fc-stage"><span class="fc-glyph g2d">Aa</span></div>
+        <div class="fc-body">
+          <h3>TF Grotesk</h3>
+          <p>Нейтральная наборная гарнитура для интерфейсов и длинных текстов. Пять начертаний и кириллица.</p>
+          <div class="fc-tags"><span class="chip">5 начертаний</span><span class="chip">Latin · Cyrillic</span></div>
+          <a class="tbtn pri sm fc-preview" href="fonts.html">Preview →</a>
+        </div>
+      </article>
+
+      <article class="font-card reveal">
+        <div class="fc-head"><span>02 / Hybrid 2D + Volume</span><b>Display</b></div>
+        <div class="fc-stage"><span class="fc-glyph ghybrid">R</span></div>
+        <div class="fc-body">
+          <h3>TF Relief</h3>
+          <p>Гибридный дисплейный шрифт: плоский контур с жёсткой объёмной тенью и акцентным слоем.</p>
+          <div class="fc-tags"><span class="chip">2D + объём</span><span class="chip">Дисплейный</span></div>
+          <a class="tbtn pri sm fc-preview" href="fonts.html">Preview →</a>
+        </div>
+      </article>
+
+      <article class="font-card reveal">
+        <div class="fc-head"><span>03 / Full 3D</span><b>Interactive</b></div>
+        <div class="fc-stage"><span class="l3d" data-text="A" data-tex="metal" data-layers="16" style="font-size:140px;--step:2.1px"></span></div>
+        <div class="fc-body">
+          <h3>TF Display 3D</h3>
+          <p>Полноценный объёмный шрифт с тремя текстурами: металл, неон и стекло. 26 глифов для крупных форм.</p>
+          <div class="fc-tags"><span class="chip">3 текстуры</span><span class="chip">GLB / OBJ</span></div>
+          <a class="tbtn pri sm fc-preview" href="type3d.html">Preview →</a>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:32px" class="reveal"><a class="link-arr" href="fonts.html">Посмотреть все стили <span>→</span></a></div>
+  </div>
+</section>
+
+<!-- ============ 5. 3D TYPE BLOCK ============ -->
+<section class="section" id="type3d">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div>
+        <div class="kicker">03 / 3D Type</div>
+        <h2 class="title">TF Display 3D —<br><em>объёмный характер</em></h2>
+      </div>
+      <p class="lead">Интерактивная модель: зажмите букву и потяните мышью, чтобы повернуть её. Переключайте материал кнопками металл, неон и стекло.</p>
+    </div>
+
+    <div class="type-grid">
+      <div class="viewer reveal" data-drag aria-label="Интерактивная 3D-буква: вращайте мышью">
+        <div class="viewer-top"><span>Interactive model</span><b><i></i> Drag to rotate</b></div>
+        <div class="viewer-stage"><div class="l3d" data-text="A" data-tex="metal" data-layers="20"></div></div>
+        <div class="tex-tabs" role="group" aria-label="Выбор текстуры">
+          <button class="tex-btn active" type="button" data-tex="metal">Metal</button>
+          <button class="tex-btn" type="button" data-tex="neon">Neon</button>
+          <button class="tex-btn" type="button" data-tex="glass">Glass</button>
+        </div>
+      </div>
+
+      <div class="type-copy reveal">
+        <div class="kicker">TypeForma Display</div>
+        <h3>TF Display 3D</h3>
+        <p class="desc">Futuristic display font, 2025. Emissive depth, modular design. Создан для крупных заголовков, постеров и цифровых витрин: металл, неон или стекло — материал переключается на лету.</p>
+        <div class="spec-mini">
+          <div><span>Автор</span><b>TypeForma Studio</b></div>
+          <div><span>Год / лицензия</span><b>2025 · Demo OFL</b></div>
+          <div><span>Набор</span><b>26 глифов A–Z</b></div>
+          <div><span>Формат</span><b>GLB / OBJ</b></div>
+        </div>
+        <div class="price-line"><b>From $49</b><span>полная коммерческая лицензия</span></div>
+        <div class="actions">
+          <a class="tbtn pri" href="assets/typeforma-display-demo.glb" download>Download Demo (.glb) <span>↓</span></a>
+          <a class="tbtn" href="type3d.html">Открыть 3D-страницу <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. HOW IT WORKS ============ -->
+<section class="section alt" id="how">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div>
+        <div class="kicker">04 / How it works</div>
+        <h2 class="title">От скетча<br><em>до рендера</em></h2>
+      </div>
+      <p class="lead">Четыре этапа, которые проходит каждая буква: от первого штриха на бумаге до интерактивной 3D-модели с материалами и светом.</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-step reveal">
+        <span class="num">STEP 01</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L19 8.2a2.2 2.2 0 10-3.1-3.1L5 15.8 4 20z"/><path d="M14.5 6.5l3 3"/></svg></span>
+        <h3>Sketch</h3>
+        <p>Быстрые эскизы и поиск пластики: десятки вариантов буквы на бумаге и в планшете.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="num">STEP 02</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C7 9 17 15 19 5"/><rect x="2.5" y="16.5" width="5" height="5" rx="1"/><rect x="16.5" y="2.5" width="5" height="5" rx="1"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <h3>Vector</h3>
+        <p>Чистые кривые Безье, единая сетка и оптические компенсации будущего шрифта.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="num">STEP 03</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg></span>
+        <h3>Volume</h3>
+        <p>Экструзия, фаска и толщина: буква превращается в объект с передним и задним планом.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="num">STEP 04</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.2l4.2 2.3-4.2 2.3V8.2z"/></svg></span>
+        <h3>Render</h3>
+        <p>Материалы, свет и интерактив: металл, неон и стекло в одном наборе.</p>
+      </div>
+    </div>
+
+    <div class="cta-band reveal">
+      <div>
+        <h3>Нужен шрифт<br><em>для вашего проекта?</em></h3>
+        <p>Расскажите о задаче — подберём гарнитуру, соберём кастомные глифы или подготовим 3D-версию для кампании.</p>
+      </div>
+      <a class="tbtn pri" href="contacts.html">Обсудить проект <span>↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 7. FOOTER / CONTACT ============ -->
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19L12 5l8 14" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.2 13.5h7.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 5v8" stroke="currentColor" stroke-width="1.3" opacity=".45"/></svg></span><span>TYPEFORMA<small>3D FONT STUDIO</small></span></a>
+        <p>Экспериментальная шрифтовая студия: наборные, гибридные и объёмные шрифты для цифровой среды.</p>
+      </div>
+      <div>
+        <h4>Меню</h4>
+        <a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#fonts">Fonts</a><a href="index.html#type3d">3D Type</a>
+      </div>
+      <div>
+        <h4>Студия</h4>
+        <a href="about.html">О студии</a><a href="fonts.html">Каталог шрифтов</a><a href="type3d.html">3D-шрифт</a><a href="contacts.html">Контакты</a>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <a href="mailto:hello@typeforma.studio">hello@typeforma.studio</a>
+        <a href="https://t.me/typeforma">Telegram: @typeforma</a>
+        <div class="socials">
+          <a href="https://instagram.com/typeforma.studio" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://behance.net/typeforma" aria-label="Behance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5.2a2.6 2.6 0 010 5.2H3V7zM3 12.2h5.8a2.9 2.9 0 010 5.8H3v-5.8z"/><path d="M14.5 14.6h6.2a3.1 3.1 0 10-6.1-1.2c0 2 1.3 3.6 3.3 3.6 1.3 0 2.2-.5 2.7-1.6M15 7.6h5"/></svg></a>
+          <a href="https://dribbble.com/typeforma" aria-label="Dribbble" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M5.5 6.8c4 4.6 6.2 9.4 7.2 14.2M3.2 13.3c5.4-1 10.6-.6 15.3 1.7M8.8 3.4c3.4 3.7 5.8 7.9 7.4 13"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2025 TypeForma. All rights reserved.</span><span>Type Reimagined in 3D</span></div>
+  </div>
+</footer>
+</body>
+</html>
